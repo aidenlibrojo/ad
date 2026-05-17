@@ -2,13 +2,11 @@
 
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Fern } from './Botanicals';
-import { Fleuron } from './svg/EngravedArt';
 
 export function FAQAccordion({ items }: { items: { q: string; a: string }[] }) {
   const [open, setOpen] = useState<number | null>(null);
   return (
-    <ul className="divide-y divide-gilt/25 border-y border-gilt/30">
+    <ul className="divide-y divide-sage/30 border-y border-sage/40">
       {items.map((it, i) => {
         const isOpen = open === i;
         return (
@@ -16,20 +14,18 @@ export function FAQAccordion({ items }: { items: { q: string; a: string }[] }) {
             <button
               onClick={() => setOpen(isOpen ? null : i)}
               aria-expanded={isOpen}
-              className="flex w-full items-center justify-between gap-4 py-5 text-left transition-colors hover:text-moss"
+              className="flex w-full items-center justify-between gap-4 py-4 text-left transition-colors hover:text-olive"
             >
-              <span className="font-display italic text-body-lg text-forest">{it.q}</span>
+              <span className="font-display italic text-body-lg text-ink">{it.q}</span>
               <span
-                className="grid h-7 w-7 shrink-0 place-items-center text-gilt transition-transform duration-500 ease-out-quint"
+                className="grid h-6 w-6 shrink-0 place-items-center text-olive transition-transform duration-300 ease-out"
                 style={{ transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)' }}
+                aria-hidden
               >
-                {isOpen ? (
-                  <span className="block h-5 w-5">
-                    <Fern width="100%" height="100%" />
-                  </span>
-                ) : (
-                  <Fleuron size={20} />
-                )}
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round">
+                  <line x1="8" y1="2" x2="8" y2="14" />
+                  <line x1="2" y1="8" x2="14" y2="8" />
+                </svg>
               </span>
             </button>
             <AnimatePresence initial={false}>
@@ -39,10 +35,10 @@ export function FAQAccordion({ items }: { items: { q: string; a: string }[] }) {
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <p className="pb-6 font-body text-ink/85">{it.a}</p>
+                  <p className="pb-5 font-body text-ink-soft/95">{it.a}</p>
                 </motion.div>
               )}
             </AnimatePresence>

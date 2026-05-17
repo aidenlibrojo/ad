@@ -2,7 +2,7 @@
 
 Dearest Aj and Dior,
 
-Here is your invitation, rendered in code. It is a single quiet page that opens with your names, walks your guests through the weekend, gathers their replies, and lets them go with a small bow at the end.
+Here is your invitation, rendered in code. It opens as a **sage linen envelope** sealed with a wax stamp — tap it and the flap lifts, the seal cracks, and your guests find a **stack of cards** inside, each opening into its own full-screen sheet. Soft, phone-first, old-money botanical.
 
 Everything you might wish to change lives in one file: **`/lib/content.ts`**. Open that file, edit the text between the quotes, save, push — and the site updates itself.
 
@@ -43,7 +43,8 @@ This is the one file to know. Everything visible on the site reads from it. Belo
 - **`dressCodes`** — five cards. Each has a palette (five hex colours), 3–5 italic bullet notes, and an optional “do not wear” line.
 - **`events`** — five events with date, time, venue, address, dress-code id, and a 1–2 sentence description.
 - **`photos`** — placeholder URLs for the Story photo and the Highlands hero. Replace these with real photos when ready (see §3).
-- **`faqs`** — the question and answer pairs for The Details accordion.
+- **`cards`** — the nine destination tiles shown after the envelope is opened. Each has an `id` (used in the URL hash), an `eyebrow`, a `title`, a one-line `preview`, and a `sprigVariant` (`olive`, `eucalyptus`, `leaf`, `sprig`, `branch`). The card `id` maps to a sheet in `components/sheets/*Sheet.tsx`.
+- **`faqs`** — the question and answer pairs for The Details sheet.
 
 After any edit: save, commit, push. The live site rebuilds in about a minute.
 
@@ -61,13 +62,25 @@ For pre-wedding photos, you currently see Unsplash placeholders. Search for the 
 
 ---
 
-## 4. Adding venue landscape vignettes (old-world)
+## 4. The card-and-sheet structure
 
-The five event cards now show inline-SVG **landscape vignettes** framed by an ornate oval mat — each tinted to suit its venue (`lake`, `sunset`, `hall`, `night`, `morning`). The Highlands hero is wrapped in an engraved cartouche border, and the Overture has a faint Pemberley-style landscape backdrop. When you have hand-painted illustrations:
+After the envelope opens, guests see a grid of cards (1 column on mobile, 3 on desktop ≥ `lg`). Each card maps to a sheet:
 
-1. Place them in `/public/assets/watercolors/` (e.g. `floating-gazebo.jpg`).
-2. Open `/components/WatercolorPlaceholder.tsx` — replace `<VenueVignette />` with an `<Image>` tag pointed at your file.
-3. The **A·D heraldic crest** (`HeraldicCrest`), **wax seal** (`WaxSeal`), **engraved corner flourishes** (`CornerFlourish`), and the **Pemberley landscape** (`PemberleyLandscape`) all live in `components/svg/EngravedArt.tsx` and can be swapped for hand-engraved equivalents when ready.
+| Card `id`     | Sheet file                              | What it shows                                     |
+| ------------- | --------------------------------------- | ------------------------------------------------- |
+| `our-story`   | `sheets/OurStorySheet.tsx`              | Chapter-one love story + Almaty proposal reel     |
+| `weekend`     | `sheets/WeekendSheet.tsx`               | All five events in a single timeline              |
+| `ceremony`    | `sheets/EventSheet.tsx` (id="ceremony") | Just the ceremony: time, venue, dress, directions |
+| `reception`   | `sheets/EventSheet.tsx` (id="reception")| Just the reception                                |
+| `stay`        | `sheets/StaySheet.tsx`                  | Highland Bali rooms + nearby + map                |
+| `attire`      | `sheets/AttireSheet.tsx`                | All five dress codes with palettes                |
+| `details`     | `sheets/DetailsSheet.tsx`               | FAQ + hashtag + contact                           |
+| `reply`       | `sheets/ReplySheet.tsx`                 | The RSVP form                                     |
+| `thank-you`   | `sheets/ThankYouSheet.tsx`              | Closing note                                      |
+
+URLs follow `/#our-story`, `/#reply`, etc. Cards are linkable — opening a hash URL automatically opens the envelope and the right sheet.
+
+The botanical motif (`Sprig.tsx`) has five variants: `olive`, `eucalyptus`, `leaf`, `sprig`, `branch`. The wax seal (`WaxSeal.tsx`) is the unifying motif — it sits on the envelope, on the RSVP submit button, and at the bottom of the farewell.
 
 ---
 
@@ -105,9 +118,9 @@ From here on, every `git push` to your `main` branch redeploys ajanddior.com.
 
 ## 7. The music
 
-The toggle in the bottom-right corner expects an mp3 at `/public/assets/audio/minefields.mp3`.
+The play button in the **media bar** under the envelope expects an mp3 at `/public/assets/audio/minefields.mp3`.
 
-We have **not** bundled the song — for licensing reasons it is best you supply it yourself, or replace the toggle with a Spotify embed. Until a file is present, the toggle silently shows the small line *“Audio coming soon”* — guests will not see a broken player.
+We have **not** bundled the song — for licensing reasons it is best you supply it yourself, or replace the toggle with a Spotify embed. Until a file is present, tapping play silently shows the small line *“audio coming soon”* — guests will not see a broken player.
 
 ---
 
@@ -124,10 +137,10 @@ The full checklist also lives in [`TODO.md`](./TODO.md). The biggest ones, by se
 - [ ] Place watercolor illustrations of each venue into `/public/assets/watercolors/` and wire them into `WatercolorPlaceholder.tsx`.
 
 ### Story
-- [ ] Embed the Almaty proposal reel (replace the placeholder “Coming soon” button in `app/sections/Story.tsx`).
+- [ ] Embed the Almaty proposal reel (replace the placeholder “Coming soon” button in `components/sheets/OurStorySheet.tsx`).
 
-### Highlands
-- [ ] Edit the venue description in `app/sections/Highlands.tsx` in your own voice.
+### Stay
+- [ ] Edit the venue description in `components/sheets/StaySheet.tsx` in your own voice.
 - [ ] Confirm the room rate at Highland Bali.
 - [ ] List 2–3 nearby stay options.
 
@@ -142,7 +155,7 @@ The full checklist also lives in [`TODO.md`](./TODO.md). The biggest ones, by se
 - [ ] Drop the song file at `/public/assets/audio/minefields.mp3`, or replace the toggle with a Spotify embed.
 
 ### Polish
-- [ ] Replace inline SVG botanicals with hand-drawn illustrations (search the codebase for `<!-- TODO: replace with custom illustration -->`).
+- [ ] Replace the inline-SVG sprigs in `components/Sprig.tsx` with hand-drawn watercolor olive / eucalyptus illustrations (`<Image>` swap, then route variants to the right file).
 
 ---
 

@@ -1,6 +1,16 @@
 // All editable content for the Aj & Dior wedding invitation lives here.
 // TODOs are clearly marked. Edit, then redeploy.
 
+export type SprigVariant = 'olive' | 'eucalyptus' | 'leaf' | 'sprig' | 'branch';
+
+export type CardEntry = {
+  id: string;
+  eyebrow: string;
+  title: string;
+  preview: string;
+  sprigVariant: SprigVariant;
+};
+
 export type DressCode = {
   id: string;
   name: string;
@@ -191,6 +201,72 @@ export const content = {
     highlands:
       'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1600&q=80&auto=format&fit=crop',
   },
+
+  cards: [
+    {
+      id: 'our-story',
+      eyebrow: 'CHAPTER ONE',
+      title: 'Our Story',
+      preview: 'How we met, and the question by a lake in Almaty.',
+      sprigVariant: 'olive',
+    },
+    {
+      id: 'weekend',
+      eyebrow: 'THREE DAYS',
+      title: 'The Weekend',
+      preview: 'Five gatherings across April 17, 18, and 19.',
+      sprigVariant: 'eucalyptus',
+    },
+    {
+      id: 'ceremony',
+      eyebrow: 'SATURDAY · 18 APRIL',
+      title: 'The Ceremony',
+      preview: 'A floating gazebo, the lake, and the words we have waited to say.',
+      sprigVariant: 'leaf',
+    },
+    {
+      id: 'reception',
+      eyebrow: 'SATURDAY · EVENING',
+      title: 'The Reception',
+      preview: 'Tiara Grand Ballroom — dinner, dancing, and a great deal of feeling.',
+      sprigVariant: 'sprig',
+    },
+    {
+      id: 'stay',
+      eyebrow: 'WHERE TO REST',
+      title: 'Where to Stay',
+      preview: 'Highland Bali rooms and a few nearby kindnesses.',
+      sprigVariant: 'branch',
+    },
+    {
+      id: 'attire',
+      eyebrow: 'A NOTE ON CLOTHES',
+      title: 'What to Wear',
+      preview: 'Five dress codes, five palettes — be a little overdressed.',
+      sprigVariant: 'eucalyptus',
+    },
+    {
+      id: 'details',
+      eyebrow: 'SMALL PRINT',
+      title: 'The Details',
+      preview: 'FAQ, the hashtag, and who to ask when in doubt.',
+      sprigVariant: 'olive',
+    },
+    {
+      id: 'reply',
+      eyebrow: 'BY 30 JUNE',
+      title: 'Kindly Reply',
+      preview: 'Tell us you are coming. Tell us what you would like to eat.',
+      sprigVariant: 'leaf',
+    },
+    {
+      id: 'thank-you',
+      eyebrow: 'UNTIL APRIL',
+      title: 'A Farewell',
+      preview: 'A small note of thanks before we see you in the highlands.',
+      sprigVariant: 'sprig',
+    },
+  ] as CardEntry[],
 
   faqs: [
     {

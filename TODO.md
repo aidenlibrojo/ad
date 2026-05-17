@@ -14,24 +14,28 @@ A placeholder-by-placeholder list of every item to address before going live. Fi
 - [ ] Pre-wedding photo (Our Story portrait) → `lib/content.ts` → `photos.story`
 - [ ] Highlands hero photo → `lib/content.ts` → `photos.highlands`
 
-## Watercolors & old-world illustrations
-- [ ] Welcome Dinner — Lakeside oil-painting vignette → replace `<VenueVignette tone="lake">` in `components/WatercolorPlaceholder.tsx`
-- [ ] Floating Gazebo sunset vignette → replace `<VenueVignette tone="sunset">`
-- [ ] Tiara Grand Ballroom candlelit-hall vignette → replace `<VenueVignette tone="hall">`
-- [ ] Waterpark afterparty night-sky vignette → replace `<VenueVignette tone="night">`
-- [ ] Vimana Cafe morning-hills vignette → replace `<VenueVignette tone="morning">`
-- [ ] Highland Bali landscape illustration → `app/sections/Highlands.tsx`
-- [ ] Pemberley-meets-Pantabangan backdrop landscape → `<PemberleyLandscape>` in `app/sections/Overture.tsx`
-- [ ] Heraldic A·D crest → `<HeraldicCrest>` in `components/svg/EngravedArt.tsx` (used in Invitation & Farewell)
-- [ ] Wax seal motif → `<WaxSeal>` in `components/svg/EngravedArt.tsx` (used in Invitation & Farewell)
+## Botanical illustrations (sprigs)
+- [ ] Replace inline-SVG sprigs in `components/Sprig.tsx` with hand-drawn watercolor olive / eucalyptus assets.
+  Five variants are wired through `SprigVariant`: `olive`, `eucalyptus`, `leaf`, `sprig`, `branch`.
+  Each card and each sheet header reference a variant — swap the SVG body for an `<Image>` to use real art.
+- [ ] Replace the simple wreath in `components/Monogram.tsx` (`crest` variant) with a hand-drawn olive wreath.
+
+## Wax seal
+- [ ] Replace the CSS gradient wax seal in `app/globals.css` (`.wax-seal`) and/or `components/WaxSeal.tsx` with a real photographed seal if desired (image of an actual seal with A·D embossed).
+
+## Envelope
+- [ ] Optional: replace the linen gradient on the envelope back/flap (`components/Envelope.tsx`) with a real linen texture image.
 
 ## Proposal video
-- [ ] Embed Almaty proposal reel → `app/sections/Story.tsx` (replace placeholder button)
+- [ ] Embed Almaty proposal reel → `components/sheets/OurStorySheet.tsx` (replace placeholder button)
 
-## Highlands copy
-- [ ] Edit venue description → `app/sections/Highlands.tsx` ("About the Venue")
-- [ ] Confirm Highland Bali room rate → `app/sections/Highlands.tsx` ("Highland Bali (recommended)")
-- [ ] List 2–3 nearby stay options → `app/sections/Highlands.tsx` ("Nearby stays")
+## Stay copy
+- [ ] Edit venue description → `components/sheets/StaySheet.tsx`
+- [ ] Confirm Highland Bali room rate → `components/sheets/StaySheet.tsx`
+- [ ] List 2–3 nearby stay options → `components/sheets/StaySheet.tsx`
+
+## Ceremony / Reception
+- [ ] Add livestream URL → `components/sheets/EventSheet.tsx` (the `id === 'ceremony'` branch — currently shows "TODO" placeholder)
 
 ## RSVP
 - [ ] Set up Google Sheet + Apps Script (see `docs/rsvp-schema.md`)
@@ -48,10 +52,7 @@ A placeholder-by-placeholder list of every item to address before going live. Fi
 - [ ] Coordinator / contact → `lib/content.ts` → `faqs[8]`
 
 ## Audio
-- [ ] Drop `minefields.mp3` → `public/assets/audio/minefields.mp3` *(or replace with Spotify embed)*
-
-## Illustration polish
-- [ ] Replace inline SVG anahaw / monstera / fern / vines / wreath with hand-drawn assets. Search the codebase for `<!-- TODO: replace with custom illustration -->`.
+- [ ] Drop `minefields.mp3` → `public/assets/audio/minefields.mp3` *(or replace the play action in `components/MediaBar.tsx` with a Spotify embed)*
 
 ## Deployment
 - [ ] Push to GitHub

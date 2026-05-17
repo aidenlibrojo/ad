@@ -31,7 +31,7 @@ export function OurStorySheet() {
       </div>
 
       <span aria-hidden className="self-center">
-        <span className="block h-14 w-14"><Sprig variant="sampaguita" tone="moss" width="100%" height="100%" /></span>
+        <span className="block h-14 w-14"><Sprig variant="monstera" tone="moss" width="100%" height="100%" /></span>
       </span>
 
       <div className="flex flex-col gap-4">

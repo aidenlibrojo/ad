@@ -4,9 +4,10 @@ export type MonogramVariant = 'simple' | 'crest';
 
 /**
  * Aj & Dior monogram.
- * 'simple' — A · D with a sampaguita-bud separator.
- * 'crest'  — an oval frame of intertwined anahaw fronds in a brass engraved
- *            double-hairline, A·D inside, banner ribbon with the dates below.
+ * 'simple' — A · D with a tiny anthurium spathe separator.
+ * 'crest'  — an oval frame of intertwined anahaw + monstera (two species
+ *            mingling) in engraved double-hairline (--earth). Ribbon banner
+ *            below carries the dates in --anthurium.
  */
 export function Monogram({
   size = 40,
@@ -25,7 +26,7 @@ export function Monogram({
     );
   }
 
-  const budSize = size * 0.34;
+  const budSize = size * 0.36;
   return (
     <span
       className={`inline-flex items-center font-display italic text-ink ${className}`}
@@ -38,25 +39,36 @@ export function Monogram({
         className="mx-2 inline-grid place-items-center"
         style={{ width: budSize, height: budSize }}
       >
-        <SampaguitaBud size={budSize} />
+        <AnthuriumSpathe size={budSize} />
       </span>
       <span>D</span>
     </span>
   );
 }
 
-function SampaguitaBud({ size }: { size: number }) {
+function AnthuriumSpathe({ size }: { size: number }) {
+  // tiny heart-shaped spathe with a marigold spadix dot
   return (
-    <svg viewBox="-8 -10 16 12" width={size} height={size} aria-hidden>
+    <svg viewBox="-10 -12 20 16" width={size} height={size} aria-hidden>
       <path
-        d="M0 0 C -3 -3, -3 -8, 0 -10 C 3 -8, 3 -3, 0 0 Z"
-        fill="var(--fern)"
-        fillOpacity="0.55"
-        stroke="var(--moss)"
-        strokeOpacity="0.85"
-        strokeWidth="0.6"
+        d="M0 2
+           C -7 -2, -10 -7, -6 -10
+           C -3 -12, -1 -10, 0 -7
+           C 1 -10, 3 -12, 6 -10
+           C 10 -7, 7 -2, 0 2 Z"
+        fill="var(--anthurium)"
+        fillOpacity="0.92"
+        stroke="var(--ink)"
+        strokeOpacity="0.7"
+        strokeWidth="0.5"
       />
-      <circle cx="0" cy="-4" r="0.7" fill="var(--moss)" />
+      <path
+        d="M0 2 L 0.4 -8"
+        stroke="var(--marigold)"
+        strokeOpacity="0.95"
+        strokeWidth="1"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
@@ -73,13 +85,13 @@ function Crest({ size }: { size: number }) {
         fill="none"
         aria-hidden
       >
-        {/* engraved double-hairline oval */}
+        {/* engraved double-hairline oval — earth */}
         <ellipse
           cx="60"
           cy="50"
           rx="48"
           ry="38"
-          stroke="var(--brass)"
+          stroke="var(--earth)"
           strokeOpacity="0.85"
           strokeWidth="0.8"
         />
@@ -88,41 +100,40 @@ function Crest({ size }: { size: number }) {
           cy="50"
           rx="44"
           ry="34"
-          stroke="var(--brass)"
+          stroke="var(--earth)"
           strokeOpacity="0.45"
           strokeWidth="0.6"
         />
 
-        {/* intertwined anahaw fronds — left and right */}
+        {/* intertwined fronds — anahaw on the left, monstera on the right */}
         <AnahawArc cx={20} cy={50} rotate={-12} />
-        <AnahawArc cx={100} cy={50} rotate={192} />
+        <MonsteraArc cx={100} cy={50} rotate={192} />
 
         {/* banner ribbon below */}
         <g transform="translate(60 102)">
           <path
             d="M-44 0 L-40 -5 L40 -5 L44 0 L40 5 L-40 5 Z"
-            stroke="var(--brass)"
+            stroke="var(--earth)"
             strokeOpacity="0.85"
             strokeWidth="0.8"
-            fill="var(--capiz)"
-            fillOpacity="0.6"
+            fill="var(--ivory)"
+            fillOpacity="0.7"
           />
-          {/* tail folds */}
           <path
             d="M-44 0 L-50 -6 L-46 0 L-50 6 Z"
-            stroke="var(--brass)"
+            stroke="var(--earth)"
             strokeOpacity="0.7"
             strokeWidth="0.6"
-            fill="var(--capiz)"
-            fillOpacity="0.5"
+            fill="var(--ivory)"
+            fillOpacity="0.6"
           />
           <path
             d="M44 0 L50 -6 L46 0 L50 6 Z"
-            stroke="var(--brass)"
+            stroke="var(--earth)"
             strokeOpacity="0.7"
             strokeWidth="0.6"
-            fill="var(--capiz)"
-            fillOpacity="0.5"
+            fill="var(--ivory)"
+            fillOpacity="0.6"
           />
           <text
             x="0"
@@ -131,8 +142,8 @@ function Crest({ size }: { size: number }) {
             fontFamily="var(--font-inter), sans-serif"
             fontSize="3.2"
             letterSpacing="0.22em"
-            fill="var(--ink)"
-            fillOpacity="0.85"
+            fill="var(--anthurium)"
+            fillOpacity="0.95"
           >
             XVII · XVIII · XIX  APRIL  MMXXVI
           </text>
@@ -155,7 +166,6 @@ function Crest({ size }: { size: number }) {
 }
 
 function AnahawArc({ cx, cy, rotate }: { cx: number; cy: number; rotate: number }) {
-  // a partial fan of anahaw leaflets arcing along one side of the oval
   const leaflets = 9;
   const startA = -70;
   const endA = 70;
@@ -164,11 +174,11 @@ function AnahawArc({ cx, cy, rotate }: { cx: number; cy: number; rotate: number 
     <g
       transform={`translate(${cx} ${cy}) rotate(${rotate})`}
       stroke="var(--moss)"
-      strokeOpacity="0.75"
+      strokeOpacity="0.78"
       strokeWidth="0.55"
       strokeLinecap="round"
       fill="var(--fern)"
-      fillOpacity="0.30"
+      fillOpacity="0.32"
     >
       {Array.from({ length: leaflets }).map((_, i) => {
         const t = i / (leaflets - 1);
@@ -185,6 +195,36 @@ function AnahawArc({ cx, cy, rotate }: { cx: number; cy: number; rotate: number 
             key={i}
             d={`M0 0 Q${midX + perpX * w} ${midY + perpY * w} ${tipX} ${tipY} Q${midX - perpX * w} ${midY - perpY * w} 0 0 Z`}
           />
+        );
+      })}
+    </g>
+  );
+}
+
+function MonsteraArc({ cx, cy, rotate }: { cx: number; cy: number; rotate: number }) {
+  // a side-arc of three monstera leaves with fenestrations, mirroring the anahaw arc
+  return (
+    <g
+      transform={`translate(${cx} ${cy}) rotate(${rotate})`}
+      stroke="var(--moss)"
+      strokeOpacity="0.78"
+      strokeWidth="0.55"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      fill="var(--fern)"
+      fillOpacity="0.32"
+    >
+      {[-30, 0, 30].map((angleDeg, i) => {
+        const a = (angleDeg * Math.PI) / 180;
+        const r = 22;
+        const tx = Math.cos(a) * r;
+        const ty = Math.sin(a) * r;
+        return (
+          <g key={i} transform={`translate(${tx} ${ty}) rotate(${angleDeg})`}>
+            <path d="M0 0 C 4 -5, 12 -6, 14 0 C 12 6, 4 5, 0 0 Z" />
+            {/* a tiny fenestration slit */}
+            <path d="M4 0 L 8 0" fill="none" strokeOpacity="0.85" />
+          </g>
         );
       })}
     </g>

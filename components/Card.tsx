@@ -32,11 +32,11 @@ export function Card({
           {card.title}
         </h3>
         <p className="font-body text-ink-soft/90 max-w-[36ch]">{card.preview}</p>
-        <span className="mt-auto pt-4 inline-flex items-center gap-2 font-display italic text-forest">
+        <span className="mt-auto pt-4 inline-flex items-center gap-2 font-display italic text-moss group-hover:text-forest transition-colors">
           <span>open</span>
           <span
             aria-hidden
-            className="block h-px w-6 bg-brass/70 transition-all duration-300 group-hover:w-12 group-hover:bg-brass"
+            className="block h-px w-6 bg-earth/50 transition-all duration-300 group-hover:w-12 group-hover:bg-anthurium"
           />
           <span aria-hidden>→</span>
         </span>

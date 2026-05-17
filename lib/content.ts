@@ -1,7 +1,15 @@
 // All editable content for the Aj & Dior wedding invitation lives here.
 // TODOs are clearly marked. Edit, then redeploy.
 
-export type SprigVariant = 'anahaw' | 'sampaguita' | 'banaba' | 'fern' | 'pandan' | 'vine';
+export type SprigVariant =
+  | 'anahaw'
+  | 'fern'
+  | 'anthurium'
+  | 'monstera'
+  | 'calla'
+  | 'bird'
+  | 'ti'
+  | 'asparagus';
 
 export type CardEntry = {
   id: string;
@@ -208,7 +216,7 @@ export const content = {
       eyebrow: 'CHAPTER ONE',
       title: 'Our Story',
       preview: 'How we met, and the question by a lake in Almaty.',
-      sprigVariant: 'sampaguita',
+      sprigVariant: 'monstera',
     },
     {
       id: 'weekend',
@@ -222,28 +230,28 @@ export const content = {
       eyebrow: 'SATURDAY · 18 APRIL',
       title: 'The Ceremony',
       preview: 'A floating gazebo, the lake, and the words we have waited to say.',
-      sprigVariant: 'fern',
+      sprigVariant: 'calla',
     },
     {
       id: 'reception',
       eyebrow: 'SATURDAY · EVENING',
       title: 'The Reception',
       preview: 'Tiara Grand Ballroom — dinner, dancing, and a great deal of feeling.',
-      sprigVariant: 'banaba',
+      sprigVariant: 'anthurium',
     },
     {
       id: 'stay',
       eyebrow: 'WHERE TO REST',
       title: 'Where to Stay',
       preview: 'Highland Bali rooms and a few nearby kindnesses.',
-      sprigVariant: 'vine',
+      sprigVariant: 'bird',
     },
     {
       id: 'attire',
       eyebrow: 'A NOTE ON CLOTHES',
       title: 'What to Wear',
       preview: 'Five dress codes, five palettes — be a little overdressed.',
-      sprigVariant: 'pandan',
+      sprigVariant: 'ti',
     },
     {
       id: 'details',
@@ -257,7 +265,7 @@ export const content = {
       eyebrow: 'BY 30 JUNE',
       title: 'Kindly Reply',
       preview: 'Tell us you are coming. Tell us what you would like to eat.',
-      sprigVariant: 'sampaguita',
+      sprigVariant: 'asparagus',
     },
     {
       id: 'thank-you',

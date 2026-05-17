@@ -43,7 +43,7 @@ export function Envelope({
         className="absolute inset-0 rounded-sm overflow-hidden"
         style={{
           background:
-            'linear-gradient(155deg, #3A4E3C 0%, #2F4032 50%, #243325 100%)',
+            'linear-gradient(155deg, #2A4730 0%, #1F3326 50%, #15211A 100%)',
           boxShadow:
             'inset 0 0 0 1px rgba(0,0,0,0.18), 0 12px 28px -10px rgba(40,30,15,0.45), 0 4px 12px -4px rgba(40,30,15,0.30)',
         }}
@@ -64,8 +64,8 @@ export function Envelope({
           style={{
             fontSize: 'clamp(2.4rem, 9vw, 3.4rem)',
             letterSpacing: '0.08em',
-            color: 'rgba(245,239,224,0.72)',
-            textShadow: '0 1px 0 rgba(255,255,255,0.16), 0 -1px 0 rgba(0,0,0,0.28)',
+            color: 'rgba(250,244,228,0.78)',
+            textShadow: '0 1px 0 rgba(255,255,255,0.18), 0 -1px 0 rgba(0,0,0,0.32)',
           }}
         >
           A · D
@@ -87,7 +87,7 @@ export function Envelope({
         <span
           className="absolute inset-0"
           style={{
-            background: 'linear-gradient(165deg, #44593F 0%, #344935 60%, #243425 100%)',
+            background: 'linear-gradient(165deg, #2F4A35 0%, #1F3326 60%, #15211A 100%)',
             clipPath: 'polygon(0% 0%, 100% 0%, 50% 100%)',
             boxShadow: 'inset 0 -2px 6px rgba(0,0,0,0.20)',
           }}
@@ -103,16 +103,30 @@ export function Envelope({
               "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.10 0 0 0 0 0.06 0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")",
           }}
         />
-        {/* Anahaw fan-palm drape, clipped to the flap's triangle */}
+        {/* Layered tropical drape: monstera tucked behind, anahaw in front,
+            both clipped to the flap's triangle */}
+        <span
+          className="pointer-events-none absolute -right-2 -top-2"
+          style={{
+            width: '50%',
+            height: '50%',
+            clipPath: 'polygon(0% 0%, 100% 0%, 50% 100%)',
+            transform: 'rotate(22deg)',
+            transformOrigin: '80% 20%',
+            opacity: 0.78,
+          }}
+        >
+          <Sprig variant="monstera" tone="fern" width="100%" height="100%" />
+        </span>
         <span
           className="pointer-events-none absolute -left-3 -top-3"
           style={{
-            width: '52%',
-            height: '54%',
+            width: '54%',
+            height: '56%',
             clipPath: 'polygon(0% 0%, 100% 0%, 50% 100%)',
             transform: 'rotate(-18deg)',
             transformOrigin: '20% 20%',
-            opacity: 0.85,
+            opacity: 0.88,
           }}
         >
           <Sprig variant="anahaw" tone="fern" width="100%" height="100%" />
@@ -132,7 +146,7 @@ export function Envelope({
 
       {/* Tap-to-open prompt */}
       {!open && (
-        <span className="pointer-events-none absolute -bottom-9 left-1/2 -translate-x-1/2 whitespace-nowrap micro text-forest/90 soft-pulse">
+        <span className="pointer-events-none absolute -bottom-9 left-1/2 -translate-x-1/2 whitespace-nowrap micro text-anthurium/90 soft-pulse">
           tap to open
         </span>
       )}

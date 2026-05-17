@@ -63,7 +63,7 @@ export function RSVPForm() {
         className="flex flex-col items-center gap-6 text-center"
       >
         <span className="block h-20 w-20">
-          <Sprig variant="sampaguita" tone="moss" width="100%" height="100%" />
+          <Sprig variant="asparagus" tone="moss" width="100%" height="100%" />
         </span>
         <p className="font-display italic text-display-md text-ink max-w-xl">
           Your reply has reached us. We will be counting the days.

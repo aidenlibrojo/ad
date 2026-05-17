@@ -5,7 +5,7 @@ import { downloadICS } from '@/lib/ics';
 import { Sprig } from '../Sprig';
 import type { SprigVariant } from '@/lib/content';
 
-const sprigByIndex: SprigVariant[] = ['anahaw', 'fern', 'banaba', 'pandan', 'vine'];
+const sprigByIndex: SprigVariant[] = ['anahaw', 'calla', 'anthurium', 'ti', 'asparagus'];
 
 export function WeekendSheet() {
   return (

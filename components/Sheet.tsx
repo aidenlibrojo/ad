@@ -82,7 +82,7 @@ export function Sheet({
             aria-label="Close"
             onClick={onClose}
             className="absolute inset-0 cursor-default"
-            style={{ background: 'rgba(201,188,149,0.70)', backdropFilter: 'blur(6px)' }}
+            style={{ background: 'rgba(92,74,51,0.75)', backdropFilter: 'blur(6px)' }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -101,11 +101,11 @@ export function Sheet({
             onDragEnd={(_, info) => {
               if (info.offset.y > 120 || info.velocity.y > 600) onClose();
             }}
-            className="absolute inset-x-0 bottom-0 top-0 mx-auto flex w-full max-w-3xl flex-col overflow-hidden bg-capiz lg:inset-8 lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2 lg:rounded-lg lg:shadow-2xl"
+            className="absolute inset-x-0 bottom-0 top-0 mx-auto flex w-full max-w-3xl flex-col overflow-hidden bg-ivory lg:inset-8 lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2 lg:rounded-lg lg:shadow-2xl"
             style={{
               touchAction: 'pan-y',
               boxShadow:
-                'inset 0 0 0 1px rgba(156,126,74,0.30), 0 30px 60px -20px rgba(45,30,15,0.45)',
+                'inset 0 0 0 1px rgba(92,74,51,0.34), 0 30px 60px -20px rgba(30,18,8,0.55)',
             }}
           >
             {/* Aged-paper overlays — sepia gradient + foxing dots */}
@@ -114,7 +114,7 @@ export function Sheet({
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(180deg, rgba(140,106,61,0.05) 0%, transparent 12%, transparent 88%, rgba(140,106,61,0.06) 100%)',
+                  'linear-gradient(180deg, rgba(92,74,51,0.05) 0%, transparent 12%, transparent 88%, rgba(92,74,51,0.06) 100%)',
               }}
             />
             <span
@@ -122,17 +122,17 @@ export function Sheet({
               className="pointer-events-none absolute inset-0"
               style={{
                 backgroundImage:
-                  'radial-gradient(circle at 4% 4%, rgba(140,106,61,0.18) 0 1.6px, transparent 2.2px),' +
-                  'radial-gradient(circle at 96% 5%, rgba(140,106,61,0.14) 0 1.4px, transparent 2px),' +
-                  'radial-gradient(circle at 96% 96%, rgba(140,106,61,0.18) 0 1.7px, transparent 2.4px),' +
-                  'radial-gradient(circle at 5% 95%, rgba(140,106,61,0.12) 0 1.2px, transparent 1.8px)',
+                  'radial-gradient(circle at 4% 4%, rgba(92,74,51,0.18) 0 1.6px, transparent 2.2px),' +
+                  'radial-gradient(circle at 96% 5%, rgba(92,74,51,0.14) 0 1.4px, transparent 2px),' +
+                  'radial-gradient(circle at 96% 96%, rgba(92,74,51,0.18) 0 1.7px, transparent 2.4px),' +
+                  'radial-gradient(circle at 5% 95%, rgba(92,74,51,0.12) 0 1.2px, transparent 1.8px)',
               }}
             />
 
             {/* Header */}
-            <div className="relative z-10 shrink-0 border-b border-brass/30 bg-parchment/40 px-6 pb-5 pt-6 sm:px-8">
+            <div className="relative z-10 shrink-0 border-b border-earth/30 bg-parchment/30 px-6 pb-5 pt-6 sm:px-8">
               {/* drag handle (mobile) */}
-              <span aria-hidden className="mx-auto mb-4 block h-1 w-12 rounded-full bg-brass/50 lg:hidden" />
+              <span aria-hidden className="mx-auto mb-4 block h-1 w-12 rounded-full bg-earth/40 lg:hidden" />
               <button
                 type="button"
                 onClick={onClose}

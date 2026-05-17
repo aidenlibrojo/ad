@@ -50,7 +50,7 @@ export function EventSheet({ id }: { id: 'ceremony' | 'reception' }) {
 
       <span aria-hidden className="self-center">
         <span className="block h-14 w-14">
-          <Sprig variant={id === 'ceremony' ? 'fern' : 'banaba'} tone="moss" width="100%" height="100%" />
+          <Sprig variant={id === 'ceremony' ? 'calla' : 'anthurium'} tone="moss" width="100%" height="100%" />
         </span>
       </span>
 

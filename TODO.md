@@ -15,10 +15,10 @@ A placeholder-by-placeholder list of every item to address before going live. Fi
 - [ ] Highlands hero photo → `lib/content.ts` → `photos.highlands`
 
 ## Botanical illustrations (sprigs)
-- [ ] Replace inline-SVG sprigs in `components/Sprig.tsx` with hand-drawn watercolor olive / eucalyptus assets.
-  Five variants are wired through `SprigVariant`: `olive`, `eucalyptus`, `leaf`, `sprig`, `branch`.
+- [ ] Replace inline-SVG sprigs in `components/Sprig.tsx` with hand-drawn watercolor Filipino botanical plates (anahaw, sampaguita, banaba, fern, pandan, trailing vine).
+  Six variants are wired through `SprigVariant`: `anahaw`, `sampaguita`, `banaba`, `fern`, `pandan`, `vine`.
   Each card and each sheet header reference a variant — swap the SVG body for an `<Image>` to use real art.
-- [ ] Replace the simple wreath in `components/Monogram.tsx` (`crest` variant) with a hand-drawn olive wreath.
+- [ ] Replace the simple anahaw oval in `components/Monogram.tsx` (`crest` variant) with a hand-drawn anahaw + sampaguita crest.
 
 ## Wax seal
 - [ ] Replace the CSS gradient wax seal in `app/globals.css` (`.wax-seal`) and/or `components/WaxSeal.tsx` with a real photographed seal if desired (image of an actual seal with A·D embossed).

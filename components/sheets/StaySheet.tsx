@@ -7,7 +7,7 @@ export function StaySheet() {
   const q = encodeURIComponent(content.venue.mapsQuery);
   return (
     <div className="flex flex-col gap-6">
-      <figure className="relative overflow-hidden rounded-md border border-sage/40">
+      <figure className="relative overflow-hidden rounded-md border border-brass/40">
         <div className="relative w-full" style={{ aspectRatio: '16/10' }}>
           {/* TODO: replace with a hand-painted highlands illustration */}
           <Image
@@ -27,14 +27,14 @@ export function StaySheet() {
           The hills of Pantabangan, about three hours from Manila by way of the SCTEX. A lake, a gazebo, a ballroom with a high ceiling — and trees that lean in.
         </p>
         <div>
-          <span className="micro text-sage">ON-SITE STAY (RECOMMENDED)</span>
+          <span className="micro text-moss">ON-SITE STAY (RECOMMENDED)</span>
           <p className="font-body text-ink-soft">
             A kindly discounted room rate has been arranged for our guests on the property. Indicate your preference in your reply.
             {/* TODO: confirm exact rate and room types */}
           </p>
         </div>
         <div>
-          <span className="micro text-sage">NEARBY</span>
+          <span className="micro text-moss">NEARBY</span>
           <p className="font-body text-ink-soft">
             Happy to suggest one or two nearby options if you prefer to stay off-site.
             {/* TODO: list 2–3 nearby hotels/resorts with rough distances */}
@@ -42,7 +42,7 @@ export function StaySheet() {
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-md border border-sage/35">
+      <div className="overflow-hidden rounded-md border border-brass/35">
         <iframe
           title="Highland Bali on Google Maps"
           src={`https://www.google.com/maps?q=${q}&output=embed`}

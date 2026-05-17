@@ -1,7 +1,8 @@
 import React from 'react';
 
 /**
- * Muted seal-red wax seal with A·D embossed.
+ * Earth-toned (capiz-tinted) wax seal with A·D embossed and a tiny
+ * sampaguita bud between the letters.
  * Used on the envelope, the RSVP submit, and sheet footers.
  */
 export function WaxSeal({
@@ -14,7 +15,6 @@ export function WaxSeal({
   cracked?: boolean;
 }) {
   if (cracked) {
-    // Two halves split apart slightly — used at envelope-open moment
     return (
       <span
         className={`relative inline-block ${className}`}
@@ -32,12 +32,44 @@ export function WaxSeal({
       className={`wax-seal ${className}`}
       style={{ width: size, height: size, fontSize: size * 0.32 }}
     >
-      <span style={{ display: 'inline-flex', alignItems: 'center', gap: size * 0.04 }}>
-        <span>A</span>
-        <span style={{ opacity: 0.7, fontSize: '0.7em' }}>·</span>
-        <span>D</span>
-      </span>
+      <SealMark size={size} />
     </span>
+  );
+}
+
+function SealMark({ size }: { size: number }) {
+  // A · D with a sampaguita bud as the separator
+  const budSize = size * 0.13;
+  return (
+    <span style={{ display: 'inline-flex', alignItems: 'center', gap: size * 0.05 }}>
+      <span>A</span>
+      <span
+        aria-hidden
+        style={{
+          display: 'inline-grid',
+          placeItems: 'center',
+          width: budSize,
+          height: budSize,
+        }}
+      >
+        <SampaguitaBud size={budSize} />
+      </span>
+      <span>D</span>
+    </span>
+  );
+}
+
+function SampaguitaBud({ size }: { size: number }) {
+  return (
+    <svg viewBox="-8 -10 16 12" width={size} height={size} aria-hidden>
+      <path
+        d="M0 0 C -3 -3, -3 -8, 0 -10 C 3 -8, 3 -3, 0 0 Z"
+        fill="rgba(245,239,224,0.85)"
+        stroke="rgba(40,25,15,0.6)"
+        strokeWidth="0.6"
+      />
+      <circle cx="0" cy="-4" r="0.9" fill="rgba(201,168,90,0.85)" />
+    </svg>
   );
 }
 
@@ -68,11 +100,7 @@ function SealHalf({ size, side }: { size: number; side: 'left' | 'right' }) {
           top: 0,
         }}
       >
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: size * 0.04 }}>
-          <span>A</span>
-          <span style={{ opacity: 0.7, fontSize: '0.7em' }}>·</span>
-          <span>D</span>
-        </span>
+        <SealMark size={size} />
       </span>
     </span>
   );

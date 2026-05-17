@@ -2,7 +2,7 @@
 
 Dearest Aj and Dior,
 
-Here is your invitation, rendered in code. It opens as a **sage linen envelope** sealed with a wax stamp — tap it and the flap lifts, the seal cracks, and your guests find a **stack of cards** inside, each opening into its own full-screen sheet. Soft, phone-first, old-money botanical.
+Here is your invitation, rendered in code. It opens as a **deep-forest aged-linen envelope** draped with an anahaw frond and sealed with a wax stamp — tap it and the flap lifts, the seal cracks, and your guests find a **stack of capiz-pearl cards** inside, each opening into its own full-screen sheet. Phone-first, Old World × Filipino botanical.
 
 Everything you might wish to change lives in one file: **`/lib/content.ts`**. Open that file, edit the text between the quotes, save, push — and the site updates itself.
 
@@ -43,7 +43,7 @@ This is the one file to know. Everything visible on the site reads from it. Belo
 - **`dressCodes`** — five cards. Each has a palette (five hex colours), 3–5 italic bullet notes, and an optional “do not wear” line.
 - **`events`** — five events with date, time, venue, address, dress-code id, and a 1–2 sentence description.
 - **`photos`** — placeholder URLs for the Story photo and the Highlands hero. Replace these with real photos when ready (see §3).
-- **`cards`** — the nine destination tiles shown after the envelope is opened. Each has an `id` (used in the URL hash), an `eyebrow`, a `title`, a one-line `preview`, and a `sprigVariant` (`olive`, `eucalyptus`, `leaf`, `sprig`, `branch`). The card `id` maps to a sheet in `components/sheets/*Sheet.tsx`.
+- **`cards`** — the nine destination tiles shown after the envelope is opened. Each has an `id` (used in the URL hash), an `eyebrow`, a `title`, a one-line `preview`, and a `sprigVariant` (`anahaw`, `sampaguita`, `banaba`, `fern`, `pandan`, `vine`). The card `id` maps to a sheet in `components/sheets/*Sheet.tsx`.
 - **`faqs`** — the question and answer pairs for The Details sheet.
 
 After any edit: save, commit, push. The live site rebuilds in about a minute.
@@ -80,7 +80,7 @@ After the envelope opens, guests see a grid of cards (1 column on mobile, 3 on d
 
 URLs follow `/#our-story`, `/#reply`, etc. Cards are linkable — opening a hash URL automatically opens the envelope and the right sheet.
 
-The botanical motif (`Sprig.tsx`) has five variants: `olive`, `eucalyptus`, `leaf`, `sprig`, `branch`. The wax seal (`WaxSeal.tsx`) is the unifying motif — it sits on the envelope, on the RSVP submit button, and at the bottom of the farewell.
+The botanical motif (`Sprig.tsx`) has six Filipino variants drawn in the style of 19th-century botanical plates: `anahaw` (fan palm), `sampaguita` (jasmine buds), `banaba`, `fern`, `pandan`, `vine` (trailing pothos). The wax seal (`WaxSeal.tsx`) is the unifying motif — it sits on the envelope, on the RSVP submit button, and at the bottom of the farewell, embossed with A·D and a tiny sampaguita bud between.
 
 ---
 
@@ -155,7 +155,7 @@ The full checklist also lives in [`TODO.md`](./TODO.md). The biggest ones, by se
 - [ ] Drop the song file at `/public/assets/audio/minefields.mp3`, or replace the toggle with a Spotify embed.
 
 ### Polish
-- [ ] Replace the inline-SVG sprigs in `components/Sprig.tsx` with hand-drawn watercolor olive / eucalyptus illustrations (`<Image>` swap, then route variants to the right file).
+- [ ] Replace the inline-SVG sprigs in `components/Sprig.tsx` with hand-drawn watercolor Filipino botanical plates (anahaw, sampaguita, banaba, fern, pandan, vine) — `<Image>` swap, then route variants to the right file.
 
 ---
 

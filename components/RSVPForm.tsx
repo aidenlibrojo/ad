@@ -62,8 +62,8 @@ export function RSVPForm() {
         transition={{ duration: 0.5 }}
         className="flex flex-col items-center gap-6 text-center"
       >
-        <span className="block h-20 w-20 text-olive">
-          <Sprig variant="olive" width="100%" height="100%" />
+        <span className="block h-20 w-20">
+          <Sprig variant="sampaguita" tone="moss" width="100%" height="100%" />
         </span>
         <p className="font-display italic text-display-md text-ink max-w-xl">
           Your reply has reached us. We will be counting the days.
@@ -85,18 +85,18 @@ export function RSVPForm() {
       </Field>
 
       <fieldset className="flex flex-col gap-3">
-        <legend className="micro text-sage">Will you be joining us?</legend>
+        <legend className="micro text-moss">Will you be joining us?</legend>
         <div className="flex flex-col gap-2 sm:flex-row sm:gap-8">
           <label className="flex items-center gap-3">
-            <input type="radio" value="yes" {...register('attending')} className="accent-olive" />
+            <input type="radio" value="yes" {...register('attending')} className="accent-forest" />
             <span className="font-display italic">Joyfully, yes</span>
           </label>
           <label className="flex items-center gap-3">
-            <input type="radio" value="no" {...register('attending')} className="accent-olive" />
+            <input type="radio" value="no" {...register('attending')} className="accent-forest" />
             <span className="font-display italic">Regretfully, no</span>
           </label>
         </div>
-        {errors.attending && <p className="font-display italic text-seal-red text-sm">{errors.attending.message}</p>}
+        {errors.attending && <p className="font-display italic text-seal text-sm">{errors.attending.message}</p>}
       </fieldset>
 
       <AnimatePresence>
@@ -116,10 +116,10 @@ export function RSVPForm() {
               <textarea className="field" rows={2} {...register('guestNames')} />
             </Field>
             <fieldset className="flex flex-col gap-2">
-              <legend className="micro text-sage">Which events will you join?</legend>
+              <legend className="micro text-moss">Which events will you join?</legend>
               {content.events.map((e) => (
                 <label key={e.id} className="flex items-center gap-3">
-                  <input type="checkbox" value={e.id} {...register('events')} className="accent-olive" />
+                  <input type="checkbox" value={e.id} {...register('events')} className="accent-forest" />
                   <span className="font-display italic">{e.title}</span>
                 </label>
               ))}
@@ -136,11 +136,11 @@ export function RSVPForm() {
       </Field>
 
       <fieldset className="flex flex-col gap-3">
-        <legend className="micro text-sage">Discounted room at Highland Bali?</legend>
+        <legend className="micro text-moss">Discounted room at Highland Bali?</legend>
         <div className="flex flex-col gap-2 sm:flex-row sm:gap-8">
-          <label className="flex items-center gap-3"><input type="radio" value="yes" {...register('room')} className="accent-olive" /><span className="font-display italic">Yes, please</span></label>
-          <label className="flex items-center gap-3"><input type="radio" value="no" {...register('room')} className="accent-olive" /><span className="font-display italic">No, thank you</span></label>
-          <label className="flex items-center gap-3"><input type="radio" value="more" {...register('room')} className="accent-olive" /><span className="font-display italic">Tell me more</span></label>
+          <label className="flex items-center gap-3"><input type="radio" value="yes" {...register('room')} className="accent-forest" /><span className="font-display italic">Yes, please</span></label>
+          <label className="flex items-center gap-3"><input type="radio" value="no" {...register('room')} className="accent-forest" /><span className="font-display italic">No, thank you</span></label>
+          <label className="flex items-center gap-3"><input type="radio" value="more" {...register('room')} className="accent-forest" /><span className="font-display italic">Tell me more</span></label>
         </div>
       </fieldset>
 
@@ -165,7 +165,7 @@ export function RSVPForm() {
           </span>
         </button>
         {status === 'error' && (
-          <p className="font-display italic text-seal-red text-sm">
+          <p className="font-display italic text-seal text-sm">
             Something stirred. Please try once more, or write to us at {content.rsvp.contactEmail}.
           </p>
         )}
@@ -185,9 +185,9 @@ function Field({
 }) {
   return (
     <label className="flex flex-col gap-1.5">
-      <span className="micro text-sage">{label}</span>
+      <span className="micro text-moss">{label}</span>
       {children}
-      {error && <span className="font-display italic text-seal-red text-sm">{error}</span>}
+      {error && <span className="font-display italic text-seal text-sm">{error}</span>}
     </label>
   );
 }

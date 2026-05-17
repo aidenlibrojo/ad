@@ -83,7 +83,7 @@ export default function Page() {
                 <span className="font-display italic text-display-md text-ink">
                   Aj &amp; Dior
                 </span>
-                <span className="micro text-sage">17 · 18 · 19 APRIL 2026</span>
+                <span className="micro text-moss">17 · 18 · 19 APRIL 2026</span>
               </header>
 
               <Envelope open={false} onOpen={openEnvelope} />
@@ -103,7 +103,7 @@ export default function Page() {
           >
             <header className="px-6 pt-10 sm:pt-14 flex flex-col items-center gap-3 text-center">
               <span className="font-display italic text-display-md text-ink">Aj &amp; Dior</span>
-              <span className="micro text-sage">17 · 18 · 19 APRIL 2026 · HIGHLAND BALI</span>
+              <span className="micro text-moss">17 · 18 · 19 APRIL 2026 · HIGHLAND BALI</span>
               <div className="pt-3"><MediaBar /></div>
             </header>
             <CardGrid onOpen={openCard} />

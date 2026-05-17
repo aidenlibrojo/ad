@@ -5,7 +5,7 @@ import { Sprig } from './Sprig';
 import { WaxSeal } from './WaxSeal';
 
 /**
- * Sage/olive linen envelope filling the phone screen.
+ * Deep-forest aged-linen envelope filling the phone screen.
  * Tapping it triggers the open animation: flap lifts, seal cracks, contents
  * slide up. The animation is wholly owned by the parent — this component
  * just renders the visual state per the `open` prop.
@@ -28,40 +28,45 @@ export function Envelope({
       className="group relative block w-full max-w-[360px] focus:outline-none"
       style={{ aspectRatio: '5/7' }}
     >
-      {/* Outer linen shadow / surface beneath envelope */}
+      {/* Outer shadow on the parchment cloth beneath */}
       <span
         aria-hidden
         className="absolute -inset-4 rounded-sm"
         style={{
-          background: 'radial-gradient(ellipse at center, rgba(80,75,55,0.18), transparent 70%)',
+          background: 'radial-gradient(ellipse at center, rgba(60,40,20,0.20), transparent 70%)',
         }}
       />
 
-      {/* Envelope back (the body that holds the contents) */}
+      {/* Envelope back (the body that holds the contents) — deep forest with aged grain */}
       <span
         aria-hidden
         className="absolute inset-0 rounded-sm overflow-hidden"
         style={{
           background:
-            'linear-gradient(155deg, #9FAA84 0%, #8B987A 50%, #7A8769 100%)',
+            'linear-gradient(155deg, #3A4E3C 0%, #2F4032 50%, #243325 100%)',
           boxShadow:
-            'inset 0 0 0 1px rgba(0,0,0,0.10), 0 12px 28px -10px rgba(60,70,40,0.40), 0 4px 12px -4px rgba(60,70,40,0.25)',
+            'inset 0 0 0 1px rgba(0,0,0,0.18), 0 12px 28px -10px rgba(40,30,15,0.45), 0 4px 12px -4px rgba(40,30,15,0.30)',
         }}
       >
-        {/* linen weave on the envelope */}
+        {/* aged grain on the envelope */}
         <span
           className="absolute inset-0"
           style={{
-            opacity: 0.22,
+            opacity: 0.26,
             mixBlendMode: 'multiply',
             backgroundImage:
-              "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.20 0 0 0 0 0.22 0 0 0 0 0.15 0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")",
+              "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.10 0 0 0 0 0.06 0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")",
           }}
         />
-        {/* Embossed monogram */}
+        {/* Embossed monogram in capiz */}
         <span
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-display italic text-linen/70"
-          style={{ fontSize: 'clamp(2.4rem, 9vw, 3.4rem)', letterSpacing: '0.08em', textShadow: '0 1px 0 rgba(255,255,255,0.18), 0 -1px 0 rgba(0,0,0,0.18)' }}
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-display italic"
+          style={{
+            fontSize: 'clamp(2.4rem, 9vw, 3.4rem)',
+            letterSpacing: '0.08em',
+            color: 'rgba(245,239,224,0.72)',
+            textShadow: '0 1px 0 rgba(255,255,255,0.16), 0 -1px 0 rgba(0,0,0,0.28)',
+          }}
         >
           A · D
         </span>
@@ -82,28 +87,35 @@ export function Envelope({
         <span
           className="absolute inset-0"
           style={{
-            background: 'linear-gradient(165deg, #A7B28E 0%, #93A07C 60%, #7E8B68 100%)',
+            background: 'linear-gradient(165deg, #44593F 0%, #344935 60%, #243425 100%)',
             clipPath: 'polygon(0% 0%, 100% 0%, 50% 100%)',
-            boxShadow: 'inset 0 -2px 6px rgba(0,0,0,0.15)',
+            boxShadow: 'inset 0 -2px 6px rgba(0,0,0,0.20)',
           }}
         />
-        {/* linen on flap */}
+        {/* aged grain on flap */}
         <span
           className="absolute inset-0"
           style={{
             clipPath: 'polygon(0% 0%, 100% 0%, 50% 100%)',
-            opacity: 0.25,
+            opacity: 0.28,
             mixBlendMode: 'multiply',
             backgroundImage:
-              "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.20 0 0 0 0 0.22 0 0 0 0 0.15 0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")",
+              "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.10 0 0 0 0 0.06 0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")",
           }}
         />
-        {/* Olive sprig drape on the flap, upper corner */}
+        {/* Anahaw fan-palm drape, clipped to the flap's triangle */}
         <span
-          className="pointer-events-none absolute -left-2 -top-2 text-olive/70"
-          style={{ width: '46%', height: '46%' }}
+          className="pointer-events-none absolute -left-3 -top-3"
+          style={{
+            width: '52%',
+            height: '54%',
+            clipPath: 'polygon(0% 0%, 100% 0%, 50% 100%)',
+            transform: 'rotate(-18deg)',
+            transformOrigin: '20% 20%',
+            opacity: 0.85,
+          }}
         >
-          <Sprig variant="olive" width="100%" height="100%" />
+          <Sprig variant="anahaw" tone="fern" width="100%" height="100%" />
         </span>
       </motion.span>
 
@@ -120,7 +132,7 @@ export function Envelope({
 
       {/* Tap-to-open prompt */}
       {!open && (
-        <span className="pointer-events-none absolute -bottom-9 left-1/2 -translate-x-1/2 whitespace-nowrap micro text-olive/90 soft-pulse">
+        <span className="pointer-events-none absolute -bottom-9 left-1/2 -translate-x-1/2 whitespace-nowrap micro text-forest/90 soft-pulse">
           tap to open
         </span>
       )}

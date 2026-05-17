@@ -4,9 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import { content } from '@/lib/content';
 
 /**
- * Pill-shaped media bar with three icons:
+ * Pill-shaped media bar — capiz pearl with a brass hairline rim, forest icons.
  *   ▶ play (music), ♪ note (song title toggle), tiny image icon (gallery hint)
- * Wires into the same audio probe that MusicToggle used.
  */
 export function MediaBar() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -55,21 +54,21 @@ export function MediaBar() {
       <div
         role="group"
         aria-label="Media"
-        className="flex items-center gap-1 rounded-full border border-sage/40 bg-linen/85 px-2 py-1.5 backdrop-blur"
-        style={{ boxShadow: '0 4px 14px -6px rgba(60,60,45,0.25)' }}
+        className="flex items-center gap-1 rounded-full border border-brass/55 bg-capiz/90 px-2 py-1.5 backdrop-blur"
+        style={{ boxShadow: '0 4px 14px -6px rgba(60,40,20,0.30)' }}
       >
         <button
           type="button"
           onClick={toggle}
           aria-pressed={playing}
           aria-label={playing ? 'Pause music' : 'Play music'}
-          className="grid h-9 w-9 place-items-center rounded-full text-olive transition hover:bg-sage/15"
+          className="grid h-9 w-9 place-items-center rounded-full text-forest transition hover:bg-fern/25"
         >
           {playing ? (
             <span className="flex items-end gap-0.5" aria-hidden>
-              <span className="eq-bar block w-[2.5px] bg-olive" style={{ height: 8 }} />
-              <span className="eq-bar block w-[2.5px] bg-olive" style={{ height: 8 }} />
-              <span className="eq-bar block w-[2.5px] bg-olive" style={{ height: 8 }} />
+              <span className="eq-bar block w-[2.5px] bg-forest" style={{ height: 8 }} />
+              <span className="eq-bar block w-[2.5px] bg-forest" style={{ height: 8 }} />
+              <span className="eq-bar block w-[2.5px] bg-forest" style={{ height: 8 }} />
             </span>
           ) : (
             <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden fill="currentColor">
@@ -83,7 +82,7 @@ export function MediaBar() {
           onClick={() => setShowSong((v) => !v)}
           aria-label="Show song title"
           aria-pressed={showSong}
-          className="grid h-9 w-9 place-items-center rounded-full text-olive transition hover:bg-sage/15"
+          className="grid h-9 w-9 place-items-center rounded-full text-forest transition hover:bg-fern/25"
         >
           <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
             <path d="M5 11 V3 L11 2 V10" />
@@ -95,7 +94,7 @@ export function MediaBar() {
         <a
           href="#our-story"
           aria-label="Browse gallery"
-          className="grid h-9 w-9 place-items-center rounded-full text-olive transition hover:bg-sage/15"
+          className="grid h-9 w-9 place-items-center rounded-full text-forest transition hover:bg-fern/25"
         >
           <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
             <rect x="1.5" y="2.5" width="11" height="9" rx="1" />
@@ -106,7 +105,7 @@ export function MediaBar() {
       </div>
 
       {(showSong || showTip) && (
-        <span className="micro text-sage/90">
+        <span className="micro text-moss/90">
           {showTip ? 'audio coming soon' : content.music.title}
         </span>
       )}

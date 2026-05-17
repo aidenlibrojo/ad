@@ -1,129 +1,250 @@
 import React from 'react';
 import type { SprigVariant } from '@/lib/content';
 
+type Tone = 'fern' | 'moss' | 'forest';
+
 type Props = {
   variant?: SprigVariant;
   className?: string;
   width?: number | string;
   height?: number | string;
+  tone?: Tone;
 };
 
 /**
- * Soft watercolor-ish olive/eucalyptus/leaf sprigs.
- * Hand-shaped paths kept loose; stroked in currentColor for color flexibility.
+ * 19th-century botanical-plate Filipino sprigs.
+ * Each is rendered as an ink line drawing (thin --ink stroke at 0.75 opacity)
+ * over a soft watercolor wash (--fern / --moss / --forest gradient at ~0.40 opacity).
+ * Viewbox is 64×80 — generous corner ornament size.
  */
-export function Sprig({ variant = 'olive', className = '', width = 80, height = 80 }: Props) {
+export function Sprig({
+  variant = 'anahaw',
+  className = '',
+  width = 80,
+  height = 100,
+  tone = 'fern',
+}: Props) {
+  const washVar =
+    tone === 'forest' ? 'var(--forest)' : tone === 'moss' ? 'var(--moss)' : 'var(--fern)';
+  const gradId = `wash-${variant}-${tone}`;
   return (
     <svg
-      viewBox="0 0 120 120"
+      viewBox="0 0 64 80"
       width={width}
       height={height}
       className={className}
       fill="none"
-      stroke="currentColor"
-      strokeWidth="0.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
       aria-hidden="true"
     >
-      {variant === 'olive' && <OliveBranch />}
-      {variant === 'eucalyptus' && <EucalyptusSprig />}
-      {variant === 'leaf' && <SingleLeaf />}
-      {variant === 'sprig' && <TinySprig />}
-      {variant === 'branch' && <LongBranch />}
+      <defs>
+        <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={washVar} stopOpacity="0.30" />
+          <stop offset="60%" stopColor={washVar} stopOpacity="0.45" />
+          <stop offset="100%" stopColor={washVar} stopOpacity="0.20" />
+        </linearGradient>
+      </defs>
+      <g
+        stroke="var(--ink)"
+        strokeOpacity="0.75"
+        strokeWidth="0.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill={`url(#${gradId})`}
+      >
+        {variant === 'anahaw' && <Anahaw />}
+        {variant === 'sampaguita' && <Sampaguita />}
+        {variant === 'banaba' && <Banaba />}
+        {variant === 'fern' && <Fern />}
+        {variant === 'pandan' && <Pandan />}
+        {variant === 'vine' && <Vine />}
+      </g>
     </svg>
   );
 }
 
-function OliveBranch() {
-  // Gently curving stem with paired narrow olive leaves
+/* ----- Anahaw: fan palm. A radial spray of long thin leaflets from one point ----- */
+function Anahaw() {
+  const cx = 32;
+  const cy = 70;
+  const leaflets = 11;
+  const startAngle = -150; // degrees, measured from horizontal
+  const endAngle = -30;
+  const radius = 56;
   return (
     <g>
-      <path d="M10 100 C 30 84, 52 70, 78 52 C 92 42, 102 32, 112 20" />
+      {/* short stem */}
+      <path d={`M${cx} 78 L${cx} ${cy}`} />
+      {/* the fan — each leaflet is a slim curved blade */}
+      {Array.from({ length: leaflets }).map((_, i) => {
+        const t = i / (leaflets - 1);
+        const a = ((startAngle + (endAngle - startAngle) * t) * Math.PI) / 180;
+        const tipX = cx + Math.cos(a) * radius;
+        const tipY = cy + Math.sin(a) * radius;
+        // slight outward curve — control points perpendicular to the radial
+        const perpX = -Math.sin(a);
+        const perpY = Math.cos(a);
+        const midX = cx + Math.cos(a) * (radius * 0.55) + perpX * 1.2;
+        const midY = cy + Math.sin(a) * (radius * 0.55) + perpY * 1.2;
+        // a thin leaflet: out one side, back the other
+        const wHalf = 1.2;
+        return (
+          <path
+            key={i}
+            d={`M${cx} ${cy} Q${midX + perpX * wHalf} ${midY + perpY * wHalf} ${tipX} ${tipY} Q${midX - perpX * wHalf} ${midY - perpY * wHalf} ${cx} ${cy} Z`}
+          />
+        );
+      })}
+      {/* central rib emphasis */}
+      <circle cx={cx} cy={cy} r="1.4" fill="var(--ink)" fillOpacity="0.4" stroke="none" />
+    </g>
+  );
+}
+
+/* ----- Sampaguita: thin stem, paired tiny leaves, 1–2 closed white buds ----- */
+function Sampaguita() {
+  return (
+    <g>
+      {/* curving stem */}
+      <path d="M10 76 C 18 62, 26 50, 34 36 C 40 26, 46 18, 52 10" fill="none" />
+      {/* paired pointed leaves */}
+      <path d="M22 58 Q26 56 30 58 Q26 60 22 58 Z" />
+      <path d="M22 58 Q20 54 18 50 Q22 54 22 58 Z" />
+      <path d="M30 46 Q34 44 38 46 Q34 48 30 46 Z" />
+      <path d="M30 46 Q28 42 26 38 Q30 42 30 46 Z" />
+      <path d="M38 32 Q42 30 46 32 Q42 34 38 32 Z" />
+      <path d="M38 32 Q36 28 34 24 Q38 28 38 32 Z" />
+      {/* sampaguita bud — a closed white teardrop with a hint of yellow center */}
+      <g transform="translate(50 12)">
+        <path
+          d="M0 0 C -3 -3, -3 -8, 0 -10 C 3 -8, 3 -3, 0 0 Z"
+          fill="var(--capiz)"
+          fillOpacity="0.85"
+        />
+        <path d="M0 0 C -3 -3, -3 -8, 0 -10 C 3 -8, 3 -3, 0 0 Z" fill="none" />
+        <circle cx="0" cy="-3" r="0.7" fill="#C9A85A" fillOpacity="0.7" stroke="none" />
+      </g>
+      {/* second smaller bud */}
+      <g transform="translate(42 22) rotate(-25)">
+        <path
+          d="M0 0 C -2 -2, -2 -6, 0 -7 C 2 -6, 2 -2, 0 0 Z"
+          fill="var(--capiz)"
+          fillOpacity="0.80"
+        />
+        <path d="M0 0 C -2 -2, -2 -6, 0 -7 C 2 -6, 2 -2, 0 0 Z" fill="none" />
+      </g>
+    </g>
+  );
+}
+
+/* ----- Banaba: oblong leaves on a slim branch ----- */
+function Banaba() {
+  return (
+    <g>
+      <path d="M8 76 C 20 62, 32 46, 42 30 C 48 22, 52 14, 56 8" fill="none" />
       {[
-        { cx: 24, cy: 92, rx: 7, ry: 2.2, rot: -28 },
-        { cx: 36, cy: 84, rx: 8, ry: 2.4, rot: 200 },
-        { cx: 46, cy: 76, rx: 8.5, ry: 2.4, rot: -22 },
-        { cx: 58, cy: 68, rx: 9, ry: 2.6, rot: 205 },
-        { cx: 70, cy: 60, rx: 9, ry: 2.6, rot: -18 },
-        { cx: 82, cy: 50, rx: 8.5, ry: 2.4, rot: 210 },
-        { cx: 94, cy: 40, rx: 8, ry: 2.4, rot: -14 },
-        { cx: 104, cy: 30, rx: 7, ry: 2.2, rot: 215 },
+        { x: 16, y: 66, rot: -40 },
+        { x: 24, y: 56, rot: 140 },
+        { x: 32, y: 46, rot: -38 },
+        { x: 40, y: 34, rot: 142 },
+        { x: 48, y: 22, rot: -36 },
       ].map((l, i) => (
-        <ellipse key={i} cx={l.cx} cy={l.cy} rx={l.rx} ry={l.ry} transform={`rotate(${l.rot} ${l.cx} ${l.cy})`} fill="currentColor" fillOpacity="0.18" />
+        <g key={i} transform={`translate(${l.x} ${l.y}) rotate(${l.rot})`}>
+          <path d="M0 0 C 3 -2, 8 -2, 11 0 C 8 2, 3 2, 0 0 Z" />
+          <path d="M0 0 L 11 0" strokeOpacity="0.5" />
+        </g>
       ))}
     </g>
   );
 }
 
-function EucalyptusSprig() {
-  // Rounder, fuller eucalyptus leaves on a softer arc
+/* ----- Fern: a frond with paired pinnae stepping out from a central rachis ----- */
+function Fern() {
+  const pairs = 9;
+  const startY = 76;
+  const endY = 6;
+  const cx = 32;
   return (
     <g>
-      <path d="M16 104 C 36 90, 56 76, 76 60 C 90 48, 100 36, 108 24" />
-      {[
-        { cx: 28, cy: 94, r: 4.5, rot: -20 },
-        { cx: 40, cy: 86, r: 5.5, rot: 200 },
-        { cx: 52, cy: 76, r: 6, rot: -16 },
-        { cx: 64, cy: 66, r: 6.2, rot: 208 },
-        { cx: 76, cy: 56, r: 6, rot: -14 },
-        { cx: 88, cy: 44, r: 5.5, rot: 212 },
-        { cx: 98, cy: 34, r: 4.5, rot: -12 },
-      ].map((l, i) => (
-        <ellipse key={i} cx={l.cx} cy={l.cy} rx={l.r} ry={l.r * 0.78} transform={`rotate(${l.rot} ${l.cx} ${l.cy})`} fill="currentColor" fillOpacity="0.20" />
-      ))}
+      {/* rachis — a gentle curve */}
+      <path d={`M${cx} ${startY} Q ${cx + 6} ${(startY + endY) / 2} ${cx} ${endY}`} fill="none" />
+      {Array.from({ length: pairs }).map((_, i) => {
+        const t = (i + 0.5) / pairs;
+        const y = startY + (endY - startY) * t;
+        // bias rachis slightly to the right
+        const bx = cx + 6 * Math.sin(Math.PI * t);
+        // pinna length tapers toward tip
+        const len = 14 * (1 - t * 0.7) + 4;
+        return (
+          <g key={i}>
+            <path d={`M${bx} ${y} Q ${bx - len * 0.55} ${y + 1.2} ${bx - len} ${y - 1}`} fill="none" />
+            <path d={`M${bx} ${y} Q ${bx + len * 0.55} ${y + 1.2} ${bx + len} ${y - 1}`} fill="none" />
+            {/* tiny leaflet fills */}
+            <path
+              d={`M${bx} ${y} Q ${bx - len * 0.55} ${y + 2.4} ${bx - len} ${y - 1} Q ${bx - len * 0.55} ${y - 0.2} ${bx} ${y} Z`}
+            />
+            <path
+              d={`M${bx} ${y} Q ${bx + len * 0.55} ${y + 2.4} ${bx + len} ${y - 1} Q ${bx + len * 0.55} ${y - 0.2} ${bx} ${y} Z`}
+            />
+          </g>
+        );
+      })}
     </g>
   );
 }
 
-function SingleLeaf() {
+/* ----- Pandan: long bladed leaves in a small spray from a common base ----- */
+function Pandan() {
+  const base = { x: 32, y: 76 };
+  const blades = [
+    { tip: { x: 14, y: 8 }, w: 2.6 },
+    { tip: { x: 24, y: 4 }, w: 3.0 },
+    { tip: { x: 36, y: 4 }, w: 3.0 },
+    { tip: { x: 48, y: 10 }, w: 2.6 },
+    { tip: { x: 54, y: 24 }, w: 2.2 },
+  ];
   return (
     <g>
-      <path d="M60 110 C 60 90, 56 70, 56 50 C 56 32, 60 18, 60 10" />
-      <path d="M60 92 C 70 88, 80 80, 86 70" />
-      <path d="M60 74 C 70 70, 80 62, 86 52" />
-      <path d="M60 56 C 70 52, 78 44, 84 36" />
-      <path d="M60 38 C 68 34, 74 26, 78 20" />
-      <path d="M60 92 C 50 88, 40 80, 34 70" />
-      <path d="M60 74 C 50 70, 40 62, 34 52" />
-      <path d="M60 56 C 50 52, 42 44, 36 36" />
-      <ellipse cx="60" cy="50" rx="22" ry="42" fill="currentColor" fillOpacity="0.08" />
+      {blades.map((b, i) => {
+        const mx = (base.x + b.tip.x) / 2 + (i - 2) * 1.5;
+        const my = (base.y + b.tip.y) / 2;
+        return (
+          <g key={i}>
+            <path
+              d={`M${base.x} ${base.y} Q ${mx + b.w} ${my} ${b.tip.x} ${b.tip.y} Q ${mx - b.w} ${my} ${base.x} ${base.y} Z`}
+            />
+            <path
+              d={`M${base.x} ${base.y} Q ${mx} ${my} ${b.tip.x} ${b.tip.y}`}
+              fill="none"
+              strokeOpacity="0.55"
+            />
+          </g>
+        );
+      })}
+      {/* base node */}
+      <circle cx={base.x} cy={base.y} r="1.6" fill="var(--ink)" fillOpacity="0.35" stroke="none" />
     </g>
   );
 }
 
-function TinySprig() {
+/* ----- Vine: trailing pothos with heart-shaped leaves ----- */
+function Vine() {
   return (
     <g>
-      <path d="M30 100 C 50 80, 70 60, 90 30" />
+      <path d="M4 8 C 16 20, 26 30, 22 44 C 18 56, 32 64, 44 70 C 52 74, 58 76, 60 78" fill="none" />
       {[
-        { cx: 40, cy: 90, rx: 6, ry: 2, rot: -30 },
-        { cx: 52, cy: 78, rx: 6, ry: 2, rot: 200 },
-        { cx: 64, cy: 64, rx: 6, ry: 2, rot: -28 },
-        { cx: 76, cy: 50, rx: 5, ry: 1.8, rot: 205 },
-        { cx: 86, cy: 38, rx: 5, ry: 1.8, rot: -26 },
+        { x: 14, y: 18, s: 1.0, rot: -30 },
+        { x: 24, y: 32, s: 1.2, rot: 30 },
+        { x: 20, y: 46, s: 1.0, rot: -50 },
+        { x: 32, y: 58, s: 1.1, rot: 30 },
+        { x: 46, y: 68, s: 0.95, rot: 10 },
       ].map((l, i) => (
-        <ellipse key={i} {...{ cx: l.cx, cy: l.cy, rx: l.rx, ry: l.ry }} transform={`rotate(${l.rot} ${l.cx} ${l.cy})`} fill="currentColor" fillOpacity="0.18" />
-      ))}
-    </g>
-  );
-}
-
-function LongBranch() {
-  return (
-    <g>
-      <path d="M4 110 C 30 96, 60 80, 90 56 C 104 44, 112 30, 118 14" />
-      {[
-        { cx: 18, cy: 102, rx: 7, ry: 2.4, rot: -22 },
-        { cx: 32, cy: 94, rx: 8, ry: 2.6, rot: 202 },
-        { cx: 46, cy: 86, rx: 9, ry: 2.8, rot: -20 },
-        { cx: 60, cy: 76, rx: 9, ry: 2.8, rot: 206 },
-        { cx: 74, cy: 66, rx: 9, ry: 2.6, rot: -18 },
-        { cx: 86, cy: 54, rx: 8, ry: 2.4, rot: 210 },
-        { cx: 98, cy: 42, rx: 7, ry: 2.2, rot: -16 },
-        { cx: 108, cy: 30, rx: 6, ry: 2, rot: 214 },
-      ].map((l, i) => (
-        <ellipse key={i} cx={l.cx} cy={l.cy} rx={l.rx} ry={l.ry} transform={`rotate(${l.rot} ${l.cx} ${l.cy})`} fill="currentColor" fillOpacity="0.18" />
+        <g key={i} transform={`translate(${l.x} ${l.y}) rotate(${l.rot}) scale(${l.s})`}>
+          {/* heart-shaped pothos leaf */}
+          <path
+            d="M0 0 C -4 -2, -7 -6, -5 -9 C -3 -11, 0 -9, 0 -6 C 0 -9, 3 -11, 5 -9 C 7 -6, 4 -2, 0 0 Z"
+          />
+          <path d="M0 0 L 0 -7" fill="none" strokeOpacity="0.5" />
+        </g>
       ))}
     </g>
   );

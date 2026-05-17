@@ -5,7 +5,7 @@ import { downloadICS } from '@/lib/ics';
 import { Sprig } from '../Sprig';
 import type { SprigVariant } from '@/lib/content';
 
-const sprigByIndex: SprigVariant[] = ['olive', 'eucalyptus', 'leaf', 'sprig', 'branch'];
+const sprigByIndex: SprigVariant[] = ['anahaw', 'fern', 'banaba', 'pandan', 'vine'];
 
 export function WeekendSheet() {
   return (
@@ -26,17 +26,17 @@ export function WeekendSheet() {
               dateFallbackISO: e.dateISO,
             });
           return (
-            <li key={e.id} className="relative overflow-hidden rounded-md border border-sage/35 bg-linen/60 p-5">
-              <span aria-hidden className="pointer-events-none absolute -right-4 -top-4 block h-20 w-20 text-olive/40">
-                <Sprig variant={sprigByIndex[i % sprigByIndex.length]} width="100%" height="100%" />
+            <li key={e.id} className="relative overflow-hidden rounded-md border border-brass/35 bg-capiz/70 p-5">
+              <span aria-hidden className="pointer-events-none absolute -right-3 -top-3 block h-24 w-24">
+                <Sprig variant={sprigByIndex[i % sprigByIndex.length]} tone="moss" width="100%" height="100%" />
               </span>
               <div className="flex flex-col gap-1">
-                <span className="micro text-sage">{e.dateLabel}</span>
+                <span className="micro text-moss">{e.dateLabel}</span>
                 <h4 className="font-display italic text-display-md text-ink leading-tight">{e.title}</h4>
-                <div className="font-display text-xl text-olive">{e.time}</div>
+                <div className="font-display text-xl text-forest">{e.time}</div>
                 <div className="font-display italic text-ink-soft">{e.venue}</div>
                 {dress && (
-                  <span className="mt-1 inline-flex w-fit items-center gap-2 rounded-full border border-sage/40 bg-linen/70 px-3 py-1 micro text-sage">
+                  <span className="mt-1 inline-flex w-fit items-center gap-2 rounded-full border border-brass/40 bg-parchment/70 px-3 py-1 micro text-moss">
                     {dress.name}
                   </span>
                 )}

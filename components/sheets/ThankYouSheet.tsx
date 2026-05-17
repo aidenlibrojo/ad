@@ -13,8 +13,8 @@ export function ThankYouSheet() {
         Thank you for reading every word. We cannot wait to look up and find your face in the crowd. With love and quiet anticipation,
       </p>
       <p className="font-display italic text-display-md text-ink">Aj &amp; Dior</p>
-      <span aria-hidden className="block h-px w-24 bg-sage/60" />
-      <footer className="micro text-sage">
+      <span aria-hidden className="block h-px w-24 bg-brass/60" />
+      <footer className="micro text-moss">
         ajanddior.com · the seventeenth, eighteenth &amp; nineteenth of april, MMXXVI
       </footer>
     </div>

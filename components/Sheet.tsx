@@ -7,6 +7,7 @@ import type { SprigVariant } from '@/lib/content';
 
 /**
  * Full-screen sheet on mobile / centered modal on desktop.
+ * Capiz-pearl paper with aged-paper treatment (foxing + sepia gradient).
  * - ESC closes
  * - Focus trap inside
  * - Returns focus to opener via parent
@@ -17,7 +18,7 @@ export function Sheet({
   onClose,
   title,
   eyebrow,
-  sprigVariant = 'olive',
+  sprigVariant = 'anahaw',
   children,
 }: {
   open: boolean;
@@ -52,10 +53,8 @@ export function Sheet({
       }
     };
     document.addEventListener('keydown', onKey);
-    // Lock body scroll
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    // Focus the heading
     setTimeout(() => headingRef.current?.focus(), 40);
     return () => {
       document.removeEventListener('keydown', onKey);
@@ -77,19 +76,19 @@ export function Sheet({
           aria-modal="true"
           aria-labelledby="sheet-title"
         >
-          {/* Backdrop */}
+          {/* Backdrop — parchment-deep at 70% with blur */}
           <motion.button
             type="button"
             aria-label="Close"
             onClick={onClose}
             className="absolute inset-0 cursor-default"
-            style={{ background: 'rgba(60,60,45,0.32)', backdropFilter: 'blur(6px)' }}
+            style={{ background: 'rgba(201,188,149,0.70)', backdropFilter: 'blur(6px)' }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           />
 
-          {/* Sheet */}
+          {/* Sheet — capiz paper */}
           <motion.div
             ref={ref}
             initial={reduced ? { opacity: 0 } : { y: '100%', opacity: 0.6 }}
@@ -102,13 +101,38 @@ export function Sheet({
             onDragEnd={(_, info) => {
               if (info.offset.y > 120 || info.velocity.y > 600) onClose();
             }}
-            className="absolute inset-x-0 bottom-0 top-0 mx-auto flex w-full max-w-3xl flex-col overflow-hidden bg-linen lg:inset-8 lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2 lg:rounded-lg lg:shadow-2xl"
-            style={{ touchAction: 'pan-y' }}
+            className="absolute inset-x-0 bottom-0 top-0 mx-auto flex w-full max-w-3xl flex-col overflow-hidden bg-capiz lg:inset-8 lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2 lg:rounded-lg lg:shadow-2xl"
+            style={{
+              touchAction: 'pan-y',
+              boxShadow:
+                'inset 0 0 0 1px rgba(156,126,74,0.30), 0 30px 60px -20px rgba(45,30,15,0.45)',
+            }}
           >
+            {/* Aged-paper overlays — sepia gradient + foxing dots */}
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(180deg, rgba(140,106,61,0.05) 0%, transparent 12%, transparent 88%, rgba(140,106,61,0.06) 100%)',
+              }}
+            />
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-0"
+              style={{
+                backgroundImage:
+                  'radial-gradient(circle at 4% 4%, rgba(140,106,61,0.18) 0 1.6px, transparent 2.2px),' +
+                  'radial-gradient(circle at 96% 5%, rgba(140,106,61,0.14) 0 1.4px, transparent 2px),' +
+                  'radial-gradient(circle at 96% 96%, rgba(140,106,61,0.18) 0 1.7px, transparent 2.4px),' +
+                  'radial-gradient(circle at 5% 95%, rgba(140,106,61,0.12) 0 1.2px, transparent 1.8px)',
+              }}
+            />
+
             {/* Header */}
-            <div className="relative shrink-0 border-b border-sage/30 bg-linen-deep/50 px-6 pb-5 pt-6 sm:px-8">
+            <div className="relative z-10 shrink-0 border-b border-brass/30 bg-parchment/40 px-6 pb-5 pt-6 sm:px-8">
               {/* drag handle (mobile) */}
-              <span aria-hidden className="mx-auto mb-4 block h-1 w-12 rounded-full bg-sage/60 lg:hidden" />
+              <span aria-hidden className="mx-auto mb-4 block h-1 w-12 rounded-full bg-brass/50 lg:hidden" />
               <button
                 type="button"
                 onClick={onClose}
@@ -120,7 +144,7 @@ export function Sheet({
               </button>
               <div className="relative flex items-start justify-between gap-4">
                 <div className="flex flex-col gap-1">
-                  {eyebrow && <span className="micro text-sage">{eyebrow}</span>}
+                  {eyebrow && <span className="micro text-moss">{eyebrow}</span>}
                   <h2
                     id="sheet-title"
                     ref={headingRef}
@@ -130,14 +154,14 @@ export function Sheet({
                     {title}
                   </h2>
                 </div>
-                <span aria-hidden className="block h-16 w-16 shrink-0 text-olive/60 sm:h-20 sm:w-20">
-                  <Sprig variant={sprigVariant} width="100%" height="100%" />
+                <span aria-hidden className="block h-20 w-20 shrink-0 sm:h-24 sm:w-24">
+                  <Sprig variant={sprigVariant} tone="moss" width="100%" height="100%" />
                 </span>
               </div>
             </div>
 
             {/* Body */}
-            <div className="relative flex-1 overflow-y-auto px-6 py-8 sm:px-8">
+            <div className="relative z-10 flex-1 overflow-y-auto px-6 py-8 sm:px-8">
               {children}
             </div>
           </motion.div>

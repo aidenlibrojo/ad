@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 export function FAQAccordion({ items }: { items: { q: string; a: string }[] }) {
   const [open, setOpen] = useState<number | null>(null);
   return (
-    <ul className="divide-y divide-sage/30 border-y border-sage/40">
+    <ul className="divide-y divide-brass/30 border-y border-brass/40">
       {items.map((it, i) => {
         const isOpen = open === i;
         return (
@@ -14,11 +14,11 @@ export function FAQAccordion({ items }: { items: { q: string; a: string }[] }) {
             <button
               onClick={() => setOpen(isOpen ? null : i)}
               aria-expanded={isOpen}
-              className="flex w-full items-center justify-between gap-4 py-4 text-left transition-colors hover:text-olive"
+              className="flex w-full items-center justify-between gap-4 py-4 text-left transition-colors hover:text-forest"
             >
               <span className="font-display italic text-body-lg text-ink">{it.q}</span>
               <span
-                className="grid h-6 w-6 shrink-0 place-items-center text-olive transition-transform duration-300 ease-out"
+                className="grid h-6 w-6 shrink-0 place-items-center text-forest transition-transform duration-300 ease-out"
                 style={{ transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)' }}
                 aria-hidden
               >

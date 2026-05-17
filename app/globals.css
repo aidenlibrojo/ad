@@ -3,52 +3,26 @@
 @tailwind utilities;
 
 :root {
-  /* Lush Tropical × Filipino Botanical palette */
-  --parchment: #F2EBD9;
-  --parchment-deep: #C5B58E;
-  --parchment-shadow: #A89A6E;
-  --forest: #1F3326;
-  --moss: #3F5A3E;
-  --fern: #6F8961;
-  --ink: #2A2620;
-  --ink-soft: #4A4338;
-  --seal: #6E2A24;
-  --brass: #9C7E4A;
-  --capiz: #F7F0DE;
-  --foxing: #8C6A3D;
-
-  /* New tropical-direction tokens */
-  --earth: #5C4A33;
-  --anthurium: #6E2A24;
-  --ivory: #FAF4E4;
-  --coral: #C97A5A;
-  --marigold: #C99850;
-  --emerald: #2C5C4A;
-  --fuchsia: #8C3A57;
-
-  /* Legacy aliases — kept for any straggling references */
-  --linen: var(--parchment);
-  --linen-deep: var(--parchment-deep);
-  --linen-shadow: var(--parchment-shadow);
-  --olive: var(--forest);
-  --sage: var(--moss);
-  --eucalyptus: var(--fern);
-  --seal-red: var(--anthurium);
-  --cream: var(--ivory);
-  --brass-dark: var(--brass);
-  --gilt: var(--brass);
-  --oxblood: var(--anthurium);
-  --ember: var(--anthurium);
-  --terracotta: var(--anthurium);
-  --shadow-leaf: #15211A;
+  /* Sunset botanical palette */
+  --cream:       #FAF4E6;
+  --ivory:       #FFFBF1;
+  --peach:       #E9C9A8;
+  --apricot:     #E29D6D;
+  --terracotta:  #B5532A;
+  --ember:       #8E3A1C;
+  --sienna:      #C26A3E;
+  --ink:         #2A2520;
+  --graphite:    #4A3F36;
+  --sage:        #8F9B73;
+  --olive:       #6B7752;
 }
 
 html { scroll-behavior: smooth; }
 
 body {
-  background: var(--parchment);
+  background: var(--cream);
   color: var(--ink);
-  font-family: var(--font-cormorant-infant), serif;
+  font-family: var(--font-cormorant), serif;
   font-weight: 300;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
@@ -56,168 +30,96 @@ body {
   min-height: 100vh;
 }
 
-/* Aged paper grain — warm sepia turbulence */
+/* Warm paper grain — soft, low contrast */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.07;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='340' height='340'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.29 0 0 0 0 0.20 0 0 0 0.75 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  mix-blend-mode: multiply;
-}
-
-/* Sepia vignette — warm browning at the edges, like an old book */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background: radial-gradient(ellipse at center, transparent 55%, rgba(92,74,51,0.14) 100%);
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.24 0 0 0 0 0.14 0 0 0 0.7 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   mix-blend-mode: multiply;
 }
 
 p { max-width: 62ch; }
 
-::selection { background: var(--moss); color: var(--ivory); }
+::selection { background: var(--terracotta); color: var(--cream); }
 
 a, button { outline: none; }
 a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
-  box-shadow: 0 0 0 2px var(--moss);
+  box-shadow: 0 0 0 2px var(--sienna);
   border-radius: 2px;
 }
 
 .micro {
   font-family: var(--font-inter), sans-serif;
   font-weight: 400;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
 }
 
-/* Moss-underlined form field */
+/* Brass-underline form field */
 .field {
   background: transparent;
   border: 0;
-  border-bottom: 1px solid var(--moss);
-  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--sienna);
+  padding: 0.65rem 0;
   width: 100%;
   color: var(--ink);
-  font-family: var(--font-cormorant-infant), serif;
-  font-size: 1.05rem;
+  font-family: var(--font-cormorant), serif;
+  font-size: 1.1rem;
   transition: border-color 0.3s cubic-bezier(0.22,1,0.36,1);
 }
-.field:focus { border-color: var(--forest); }
+.field:focus { border-color: var(--ember); }
 textarea.field { resize: vertical; min-height: 4.5rem; }
 
-/* Moss link with anthurium hairline underline that deepens on hover */
-.sage-link {
-  position: relative;
+/* Sienna outlined pill button */
+.pill-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  color: var(--moss);
-}
-.sage-link::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -2px;
-  width: 100%;
-  height: 1px;
-  background: var(--anthurium);
-  transform-origin: left;
-  transform: scaleX(0.6);
-  opacity: 0.7;
-  transition: transform 0.35s cubic-bezier(0.22,1,0.36,1), opacity 0.3s ease;
-}
-.sage-link:hover { color: var(--forest); }
-.sage-link:hover::after { transform: scaleX(1); opacity: 1; }
-
-/* Aged ivory card surface — engraved double-hairline (earth), warm foxing, sepia gradient */
-.paper {
-  position: relative;
-  background:
-    linear-gradient(180deg, rgba(92,74,51,0.05) 0%, transparent 14%, transparent 86%, rgba(92,74,51,0.06) 100%),
-    radial-gradient(ellipse at top left, rgba(255,250,232,0.55), transparent 60%),
-    var(--ivory);
-  box-shadow:
-    inset 0 0 0 1px rgba(92,74,51,0.42),
-    inset 0 0 0 5px rgba(250,244,228,0.0),
-    inset 0 0 0 6px rgba(92,74,51,0.22),
-    0 1px 0 rgba(255,255,255,0.7) inset,
-    0 -2px 6px rgba(80,60,30,0.05) inset,
-    0 8px 24px -10px rgba(60,40,20,0.26),
-    0 2px 6px -2px rgba(60,40,20,0.14);
-}
-
-.paper::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.10;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.34 0 0 0 0 0.26 0 0 0 0 0.14 0 0 0 0.7 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>");
-  mix-blend-mode: multiply;
-  border-radius: inherit;
-}
-
-/* Foxing dots — warmer earth-brown specks at the corners */
-.paper::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border-radius: inherit;
-  background-image:
-    radial-gradient(circle at 8% 12%, rgba(92,74,51,0.20) 0 1.6px, transparent 2px),
-    radial-gradient(circle at 92% 9%, rgba(92,74,51,0.16) 0 1.4px, transparent 2px),
-    radial-gradient(circle at 88% 93%, rgba(92,74,51,0.18) 0 1.8px, transparent 2.4px),
-    radial-gradient(circle at 14% 88%, rgba(92,74,51,0.14) 0 1.3px, transparent 1.8px),
-    radial-gradient(circle at 6% 50%, rgba(92,74,51,0.11) 0 1px, transparent 1.4px);
-}
-
-/* Anthurium-red wax seal */
-.wax-seal {
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-  width: 120px;
-  height: 120px;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2.4rem;
+  border: 1px solid var(--sienna);
   border-radius: 9999px;
-  background:
-    radial-gradient(circle at 35% 30%, rgba(255,225,210,0.20), transparent 55%),
-    radial-gradient(circle at 65% 75%, rgba(0,0,0,0.36), transparent 60%),
-    var(--anthurium);
-  color: rgba(250,244,228,0.94);
-  border: 1px solid rgba(0,0,0,0.26);
-  box-shadow:
-    inset 0 0 0 4px rgba(0,0,0,0.12),
-    inset 0 -4px 10px rgba(0,0,0,0.40),
-    0 4px 10px rgba(40,15,12,0.34);
-  text-shadow: 0 1px 0 rgba(0,0,0,0.45);
-  font-family: var(--font-cormorant), serif;
-  font-style: italic;
-  letter-spacing: 0.06em;
-  text-align: center;
-  line-height: 1.05;
+  background: transparent;
+  color: var(--ember);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), box-shadow 0.4s ease;
+  transition: background 0.3s cubic-bezier(0.22,1,0.36,1), color 0.3s ease, border-color 0.3s ease;
 }
-.wax-seal::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0.34;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+.pill-btn:hover:not(:disabled) {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  color: var(--cream);
 }
-.wax-seal:hover:not(:disabled) { transform: translateY(-2px) rotate(3deg); }
-.wax-seal:disabled { opacity: 0.65; cursor: default; }
+.pill-btn:disabled { opacity: 0.55; cursor: default; }
+
+/* Ghosted hero display — embossed-into-paper feel */
+.ghosted {
+  color: var(--ink);
+  opacity: 0.18;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+}
+
+/* Fade-in-on-enter for editorial sections */
+.enter {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 700ms cubic-bezier(0.22,1,0.36,1), transform 700ms cubic-bezier(0.22,1,0.36,1);
+  will-change: opacity, transform;
+}
+.enter.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -225,20 +127,5 @@ textarea.field { resize: vertical; min-height: 4.5rem; }
     transition-duration: 0.01ms !important;
   }
   html { scroll-behavior: auto; }
+  .enter { opacity: 1; transform: none; }
 }
-
-/* Tiny eq bars (kept for music toggle) */
-@keyframes eq {
-  0%, 100% { height: 4px; }
-  50% { height: 12px; }
-}
-.eq-bar { animation: eq 0.9s ease-in-out infinite; transform-origin: bottom; }
-.eq-bar:nth-child(2) { animation-delay: 0.2s; }
-.eq-bar:nth-child(3) { animation-delay: 0.4s; }
-
-/* Gentle pulse for the "tap to open" prompt */
-@keyframes softPulse {
-  0%, 100% { opacity: 0.55; transform: translateY(0); }
-  50% { opacity: 1; transform: translateY(-2px); }
-}
-.soft-pulse { animation: softPulse 2.4s ease-in-out infinite; }

@@ -1,12 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 
 export function FAQAccordion({ items }: { items: { q: string; a: string }[] }) {
   const [open, setOpen] = useState<number | null>(null);
   return (
-    <ul className="divide-y divide-brass/30 border-y border-brass/40">
+    <ul className="divide-y divide-sienna/25 border-y border-sienna/30">
       {items.map((it, i) => {
         const isOpen = open === i;
         return (
@@ -14,11 +13,11 @@ export function FAQAccordion({ items }: { items: { q: string; a: string }[] }) {
             <button
               onClick={() => setOpen(isOpen ? null : i)}
               aria-expanded={isOpen}
-              className="flex w-full items-center justify-between gap-4 py-4 text-left transition-colors hover:text-forest"
+              className="flex w-full items-center justify-between gap-4 py-4 text-left transition-colors hover:text-ember"
             >
               <span className="font-display italic text-body-lg text-ink">{it.q}</span>
               <span
-                className="grid h-6 w-6 shrink-0 place-items-center text-forest transition-transform duration-300 ease-out"
+                className="grid h-6 w-6 shrink-0 place-items-center text-sienna transition-transform duration-300 ease-out"
                 style={{ transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)' }}
                 aria-hidden
               >
@@ -28,20 +27,15 @@ export function FAQAccordion({ items }: { items: { q: string; a: string }[] }) {
                 </svg>
               </span>
             </button>
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  key="body"
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                  className="overflow-hidden"
-                >
-                  <p className="pb-5 font-body text-ink-soft/95">{it.a}</p>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            <div
+              className="grid overflow-hidden transition-[grid-template-rows,opacity] duration-300 ease-out"
+              style={{ gridTemplateRows: isOpen ? '1fr' : '0fr', opacity: isOpen ? 1 : 0 }}
+              aria-hidden={!isOpen}
+            >
+              <div className="min-h-0">
+                <p className="pb-5 font-body text-graphite/95">{it.a}</p>
+              </div>
+            </div>
           </li>
         );
       })}

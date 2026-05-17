@@ -1,24 +1,6 @@
 // All editable content for the Aj & Dior wedding invitation lives here.
 // TODOs are clearly marked. Edit, then redeploy.
 
-export type SprigVariant =
-  | 'anahaw'
-  | 'fern'
-  | 'anthurium'
-  | 'monstera'
-  | 'calla'
-  | 'bird'
-  | 'ti'
-  | 'asparagus';
-
-export type CardEntry = {
-  id: string;
-  eyebrow: string;
-  title: string;
-  preview: string;
-  sprigVariant: SprigVariant;
-};
-
 export type DressCode = {
   id: string;
   name: string;
@@ -31,7 +13,7 @@ export type WeddingEvent = {
   id: string;
   title: string;
   dateISO: string;          // YYYY-MM-DD
-  dateLabel: string;        // "THURSDAY · 17 APRIL"
+  dateLabel: string;        // "FRIDAY · 17 APRIL"
   time: string;             // human label or "— : —"
   startTimeISO?: string;    // for .ics; optional while TODO
   endTimeISO?: string;
@@ -39,20 +21,20 @@ export type WeddingEvent = {
   address: string;
   dressCodeId: string;
   description: string;
+  // TODO: replace with Aj & Dior pre-wedding photo for this event
+  photo: string;
 };
 
 export const content = {
   couple: {
     bride: 'Aj',
     groom: 'Dior',
-    // The site frames both as "Aj & Dior" — order kept per spec.
   },
 
-  // Used in titles/copy
   dates: {
     label: 'the seventeenth, eighteenth & nineteenth of April',
     roman: 'XVII · XVIII · XIX  ·  APRIL  ·  MMXXVI',
-    // Hero countdown target. TODO: confirm ceremony time. Placeholder 17:00 PHT on April 18, 2026.
+    // TODO: confirm ceremony time. Placeholder 17:00 PHT on April 18, 2026.
     countdownTargetISO: '2026-04-18T17:00:00+08:00',
   },
 
@@ -66,19 +48,61 @@ export const content = {
 
   hashtag: '#AjAndDiorForever', // TODO: confirm
 
-  music: {
-    title: 'Minefields by John Legend',
-    // TODO: drop file at /public/assets/audio/minefields.mp3 — or replace with Spotify embed for licensing.
-    src: '/assets/audio/minefields.mp3',
-    volume: 0.4,
-  },
-
   rsvp: {
+    deadline: 'June 30, 2026',
     deadlineLabel: 'by the thirtieth of June, two thousand and twenty-six',
     contactEmail: 'hello@ajanddior.com', // TODO: confirm contact email
-    // TODO: paste deployed Google Apps Script /exec URL here.
-    // See /docs/rsvp-schema.md for setup.
+    // TODO: paste deployed Google Apps Script /exec URL here. See /docs/rsvp-schema.md.
     webhookUrl: 'PASTE_GOOGLE_APPS_SCRIPT_EXEC_URL_HERE',
+  },
+
+  // Long-form copy
+  welcome: {
+    eyebrow: 'WELCOME TO OUR WEDDING INVITATION!',
+    paragraphs: [
+      'We are gathering the people we love most in the highlands of Pantabangan for a long weekend of meals, vows, and quiet wonder. It has taken us some time to arrive here, and we cannot imagine a celebration without you in it.',
+      'What follows is everything you will need — where to be, what to wear, where to rest, and how to let us know you are coming. Read at your leisure. Reply when you can.',
+      'Until April, with all our anticipation,',
+    ],
+    signature: 'Aj & Dior',
+  },
+
+  story: {
+    paragraphs: [
+      'We met in the most unexpected way — in our darkest, heaviest era. And yet, somehow, with each other, life turned warm, peaceful, and full of color. We never quite left each other’s side.',
+      'On the fourth of December, two thousand and twenty-five, beneath the still, cold sky of Big Almaty Lake, Dior asked Aj a question. Aj said yes.',
+      'We hope you will join us this April in the highlands — for the slow dinner, the lakeside vows, the long night of dancing, and the easy farewell brunch that follows.',
+    ],
+  },
+
+  highlands: {
+    blurb:
+      'The hills of Pantabangan, about three hours from Manila by way of the SCTEX. A lake, a gazebo, a ballroom with a high ceiling — and trees that lean in.',
+    stayHeading: 'Where to stay',
+    stay: [
+      'A kindly discounted room rate has been arranged for our guests on the Highland Bali property. Indicate your preference in your reply. // TODO: confirm rate and room types.',
+      'Happy to suggest one or two nearby options if you prefer to stay off-site. // TODO: list 2–3 nearby hotels with rough distances.',
+    ],
+  },
+
+  // Photos — Unsplash placeholders.
+  // TODO: replace each with an Aj & Dior pre-wedding photo.
+  photos: {
+    hero:
+      'https://images.unsplash.com/photo-1519741497674-611481863552?w=1600&q=80&auto=format&fit=crop',
+    rsvpTeaser:
+      'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=1600&q=80&auto=format&fit=crop',
+    detailsHero:
+      'https://images.unsplash.com/photo-1518495973542-4542c06a5843?w=1800&q=80&auto=format&fit=crop',
+    story:
+      'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1600&q=80&auto=format&fit=crop',
+    highlands:
+      'https://images.unsplash.com/photo-1500916434205-0c77489c6cf7?w=1600&q=80&auto=format&fit=crop',
+    footerTrio: [
+      'https://images.unsplash.com/photo-1519741497674-611481863552?w=900&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=900&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=900&q=80&auto=format&fit=crop',
+    ],
   },
 
   dressCodes: [
@@ -95,30 +119,28 @@ export const content = {
     {
       id: 'coastal-regency',
       name: 'Coastal Regency',
-      palette: ['#D9C6B4', '#B5C2A8', '#8A9A82', '#6F3A28', '#3D4A3D'],
+      palette: ['#D9C6B4', '#E9C9A8', '#C26A3E', '#B5532A', '#8E3A1C'],
       notes: [
         'Floor-length silhouettes',
-        'Romantic pastels and deep jewel tones',
+        'Romantic pastels and deep sunset tones',
         'Lace, organza, embroidered barongs, terno sleeves',
-        'Empire waists and capelets quietly encouraged',
       ],
       dontWear: 'Kindly, no white or ivory — those colours are spoken for.',
     },
     {
       id: 'black-tie-botanical',
-      name: 'Black Tie Botanical',
-      palette: ['#2A2E27', '#3D4A3D', '#6F3A28', '#B89968', '#FAF6EE'],
+      name: 'Black Tie Sunset',
+      palette: ['#2A2520', '#4A3F36', '#8E3A1C', '#C26A3E', '#FAF4E6'],
       notes: [
         'Gowns, tuxedos, formal barongs',
-        'Deep greens, burgundy, gold, midnight blue, ivory accents',
-        'Statement jewelry — heirloom over high-street',
-        'Overdress, if you must.',
+        'Deep terracotta, ember, midnight, ivory accents',
+        'Heirloom jewelry over high-street',
       ],
     },
     {
       id: 'tropical-pool-glam',
-      name: 'Tropical Pool Glam',
-      palette: ['#A8634A', '#B89968', '#5C6E5A', '#F4EFE6', '#2A2E27'],
+      name: 'Sunset Pool Glam',
+      palette: ['#E29D6D', '#C26A3E', '#B5532A', '#FAF4E6', '#2A2520'],
       notes: [
         'Resort-chic swimwear, kaftans, silk shirts, sarongs',
         'Sunglasses-after-dark energy',
@@ -128,7 +150,7 @@ export const content = {
     {
       id: 'sunday-linens',
       name: 'Sunday Linens',
-      palette: ['#FAF6EE', '#EBE3D2', '#D9C6B4', '#B5C2A8', '#8A9A82'],
+      palette: ['#FAF4E6', '#FFFBF1', '#E9C9A8', '#8F9B73', '#6B7752'],
       notes: [
         'Linen sets, sundresses, espadrilles',
         'A hat if you are feeling it',
@@ -144,12 +166,12 @@ export const content = {
       dateISO: '2026-04-17',
       dateLabel: 'FRIDAY · 17 APRIL',
       time: '— : —', // TODO
-      // startTimeISO: '2026-04-17T18:00:00+08:00',
       venue: 'Highland Bali Lakeside',
       address: 'Highland Bali, Pantabangan, Nueva Ecija',
       dressCodeId: 'white-lakeside',
       description:
-        'An evening to settle in. The lake will be still, the lanterns lit, and the long table laid. Come dressed in your finest white — linen, lace, or something the wind can play with.',
+        'An evening to settle in. The lake will be still, the lanterns lit, and the long table laid. Come dressed in your finest white.',
+      photo: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1200&q=80&auto=format&fit=crop',
     },
     {
       id: 'ceremony',
@@ -161,7 +183,8 @@ export const content = {
       address: 'Highland Bali, Pantabangan, Nueva Ecija',
       dressCodeId: 'coastal-regency',
       description:
-        'As the sun lowers itself onto the water, we will say the words we have been waiting to say. Floor-length silhouettes, romantic pastels and deep jewel tones, lace and organza, embroidered barongs and terno sleeves most welcome. Kindly, no white or ivory — those colours are spoken for.',
+        'As the sun lowers itself onto the water, we will say the words we have been waiting to say.',
+      photo: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=80&auto=format&fit=crop',
     },
     {
       id: 'reception',
@@ -173,7 +196,8 @@ export const content = {
       address: 'Highland Bali, Pantabangan, Nueva Ecija',
       dressCodeId: 'black-tie-botanical',
       description:
-        'Dinner, dancing, and a great deal of feeling. Bring your full glamour — gowns, tuxedos, formal barongs, statement jewelry. Deep greens, burgundy, gold, midnight blue, ivory accents. Overdress, if you must.',
+        'Dinner, dancing, and a great deal of feeling. Bring your full glamour.',
+      photo: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1200&q=80&auto=format&fit=crop',
     },
     {
       id: 'afterparty',
@@ -185,7 +209,8 @@ export const content = {
       address: 'Highland Bali, Pantabangan, Nueva Ecija',
       dressCodeId: 'tropical-pool-glam',
       description:
-        'When the ballroom has had enough of us, we move to the water. Resort-chic swimwear, kaftans, silk shirts, sarongs, sunglasses-after-dark energy. Bring a change. Bring stamina.',
+        'When the ballroom has had enough of us, we move to the water. Bring a change. Bring stamina.',
+      photo: 'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=1200&q=80&auto=format&fit=crop',
     },
     {
       id: 'farewell-brunch',
@@ -197,84 +222,10 @@ export const content = {
       address: 'Highland Bali, Pantabangan, Nueva Ecija',
       dressCodeId: 'sunday-linens',
       description:
-        'One last meal before we let you go. Easy, breezy, and elevated — linen sets, sundresses, espadrilles, a hat if you are feeling it. Bring stories from the night before.',
+        'One last meal before we let you go. Linen sets, sundresses, espadrilles, a hat if you are feeling it.',
+      photo: 'https://images.unsplash.com/photo-1500916434205-0c77489c6cf7?w=1200&q=80&auto=format&fit=crop',
     },
   ] as WeddingEvent[],
-
-  // Pre-wedding photos — Unsplash placeholders.
-  // TODO: replace with Aj & Dior pre-wedding photos.
-  photos: {
-    story:
-      'https://images.unsplash.com/photo-1519741497674-611481863552?w=1600&q=80&auto=format&fit=crop',
-    highlands:
-      'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1600&q=80&auto=format&fit=crop',
-  },
-
-  cards: [
-    {
-      id: 'our-story',
-      eyebrow: 'CHAPTER ONE',
-      title: 'Our Story',
-      preview: 'How we met, and the question by a lake in Almaty.',
-      sprigVariant: 'monstera',
-    },
-    {
-      id: 'weekend',
-      eyebrow: 'THREE DAYS',
-      title: 'The Weekend',
-      preview: 'Five gatherings across April 17, 18, and 19.',
-      sprigVariant: 'anahaw',
-    },
-    {
-      id: 'ceremony',
-      eyebrow: 'SATURDAY · 18 APRIL',
-      title: 'The Ceremony',
-      preview: 'A floating gazebo, the lake, and the words we have waited to say.',
-      sprigVariant: 'calla',
-    },
-    {
-      id: 'reception',
-      eyebrow: 'SATURDAY · EVENING',
-      title: 'The Reception',
-      preview: 'Tiara Grand Ballroom — dinner, dancing, and a great deal of feeling.',
-      sprigVariant: 'anthurium',
-    },
-    {
-      id: 'stay',
-      eyebrow: 'WHERE TO REST',
-      title: 'Where to Stay',
-      preview: 'Highland Bali rooms and a few nearby kindnesses.',
-      sprigVariant: 'bird',
-    },
-    {
-      id: 'attire',
-      eyebrow: 'A NOTE ON CLOTHES',
-      title: 'What to Wear',
-      preview: 'Five dress codes, five palettes — be a little overdressed.',
-      sprigVariant: 'ti',
-    },
-    {
-      id: 'details',
-      eyebrow: 'SMALL PRINT',
-      title: 'The Details',
-      preview: 'FAQ, the hashtag, and who to ask when in doubt.',
-      sprigVariant: 'fern',
-    },
-    {
-      id: 'reply',
-      eyebrow: 'BY 30 JUNE',
-      title: 'Kindly Reply',
-      preview: 'Tell us you are coming. Tell us what you would like to eat.',
-      sprigVariant: 'asparagus',
-    },
-    {
-      id: 'thank-you',
-      eyebrow: 'UNTIL APRIL',
-      title: 'A Farewell',
-      preview: 'A small note of thanks before we see you in the highlands.',
-      sprigVariant: 'anahaw',
-    },
-  ] as CardEntry[],
 
   faqs: [
     {
@@ -291,7 +242,7 @@ export const content = {
     },
     {
       q: 'Are children welcome?',
-      a: 'TODO: confirm whether the celebration is adults-only or family-friendly, and any age guidance.',
+      a: 'TODO: confirm whether the celebration is adults-only or family-friendly.',
     },
     {
       q: 'What if it rains?',
@@ -306,12 +257,8 @@ export const content = {
       a: 'We would be delighted if you used #AjAndDiorForever.',
     },
     {
-      q: 'How do we share photos?',
-      a: 'Use the hashtag #AjAndDiorForever on the night, and look out for a shared album link closer to the date.',
-    },
-    {
       q: 'Who can we contact?',
-      a: 'TODO: name, email, and mobile for the wedding coordinator or a trusted point person.',
+      a: 'TODO: name, email, and mobile for the wedding coordinator or trusted point person.',
     },
   ],
 };

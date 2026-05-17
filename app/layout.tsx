@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Cormorant_Garamond, Cormorant_Infant, Inter } from 'next/font/google';
+import { Cormorant_Garamond, Pinyon_Script, Inter } from 'next/font/google';
 import './globals.css';
 
 const cormorant = Cormorant_Garamond({
@@ -9,11 +9,10 @@ const cormorant = Cormorant_Garamond({
   variable: '--font-cormorant',
   display: 'swap',
 });
-const cormorantInfant = Cormorant_Infant({
-  subsets: ['latin', 'latin-ext'],
-  weight: ['300', '400'],
-  style: ['normal', 'italic'],
-  variable: '--font-cormorant-infant',
+const pinyon = Pinyon_Script({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-pinyon',
   display: 'swap',
 });
 const inter = Inter({
@@ -26,11 +25,11 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: 'Aj & Dior — 17, 18, 19 April 2026, Highland Bali',
   description:
-    'A weekend among the highlands, the lake, and the green things. Aj and Dior most warmly request the honour of your presence.',
+    'A weekend among the highlands, the lake, and the long sunset. Aj and Dior most warmly request the honour of your presence.',
   metadataBase: new URL('https://ajanddior.com'),
   openGraph: {
     title: 'Aj & Dior — 17, 18, 19 April 2026',
-    description: 'A weekend among the highlands, the lake, and the green things.',
+    description: 'A weekend among the highlands, the lake, and the long sunset.',
     url: 'https://ajanddior.com',
     siteName: 'Aj & Dior',
     images: [{ url: '/og', width: 1200, height: 630, alt: 'Aj & Dior — April 2026' }],
@@ -43,11 +42,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${cormorantInfant.variable} ${inter.variable}`}>
+    <html lang="en" className={`${cormorant.variable} ${pinyon.variable} ${inter.variable}`}>
       <body>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:bg-parchment focus:px-3 focus:py-2 focus:text-ink"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:bg-cream focus:px-3 focus:py-2 focus:text-ink"
         >
           Skip to content
         </a>
